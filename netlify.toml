@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain HTML, CSS and JavaScript: there are no dependencies to install and no
+# build command to run. The pages link to each other across folders
+# (../css, ../javascript, ../event-page), so the whole repository root is published.
+[build]
+  publish = "."
+
+# The home page is html/mainpage.html and there is no index.html at the root,
+# so without this rule the site's address would return a 404.
+[[redirects]]
+  from = "/"
+  to = "/html/mainpage.html"
+  status = 302
