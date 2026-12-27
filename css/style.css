@@ -1,0 +1,995 @@
+body:has(.login-container),
+body:has(.registration-box) {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101d3a, #2455a4);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.login-box {
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-box h1,
+.registration-box h1 {
+    text-align: center;
+    color: #2455a4;
+    font-size: 36px;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-top: 10px;
+    color: #222;
+}
+
+.subtitle {
+    text-align: center;
+    margin: 15px 0 30px;
+    color: gray;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.password-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.password-box input {
+    border: none;
+    outline: none;
+}
+
+.password-box button {
+    border: none;
+    background: white;
+    padding: 10px;
+    cursor: pointer;
+    color: #2455a4;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.options a,
+.register a {
+    color: #2455a4;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.role-options {
+    display: flex;
+    gap: 35px;
+    margin: 15px 0 20px;
+}
+
+.role-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.role-options input[type="radio"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #173d7c;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 30px;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #2455a4;
+    flex-shrink: 0;
+}
+
+.remember-me span {
+    display: inline-block;
+}
+
+.forgot-password {
+    text-decoration: none;
+    color: #2455a4;
+    font-size: 14px;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+#registrationForm > label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+#successSection {
+    text-align: center;
+    margin-top: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Registration page design */
+.registration-box {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.registration-box h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.registration-box .form-group {
+    margin-bottom: 20px;
+}
+
+.registration-box .role-options {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 35px;
+    margin: 12px 0 20px;
+}
+
+.registration-box .role-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.registration-box .role-options input[type="radio"] {
+    width: auto;
+}
+
+.registration-box .form-group input:not([type="radio"]) {
+    width: 100%;
+}
+
+.registration-box .register {
+    margin-top: 20px;
+}
+
+/* ---------- MAIN HOMEPAGE ---------- */
+body:has(.navbar) {
+    display: block;
+    min-height: 100vh;
+    background: #f5f9ff;
+    color: #092451;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #062653;
+    color: white;
+    min-height: 70px;
+    padding: 12px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #0785e9;
+    border-radius: 20px;
+}
+
+.practice-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.practice-btn {
+    display: block;
+    width: 220px;
+    text-align: center;
+    padding: 12px 20px;
+    background: #2455a4;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.practice-btn:hover {
+    background: #163d7a;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: white;
+    min-width: 230px;
+    list-style: none;
+    box-shadow: 0 5px 15px #0003;
+    z-index: 10;
+}
+
+.dropdown-menu li a {
+    display: block;
+    color: #062653;
+    padding: 12px;
+}
+
+.dropdown-menu li a:hover {
+    background: #e3f0ff;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Hero banner */
+.hero {
+    background: linear-gradient(120deg, #05275b, #0874c9);
+    color: white;
+    padding: 45px 4%;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    color: white;
+    text-align: left;
+}
+
+.hero-content h2 {
+    color: #ffe21c;
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 5px 0;
+    text-align: left;
+}
+
+.hero-content h3 {
+    font-size: 24px;
+    font-style: italic;
+    margin: 15px 0 25px;
+    color: white;
+}
+
+.hero-features {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.hero-features div {
+    padding: 10px;
+    font-weight: bold;
+    border-right: 2px solid white;
+}
+
+.hero-image {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.laptop {
+    width: 350px;
+    height: 210px;
+    background: #101c30;
+    border: 8px solid #172b47;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 20px #00112e80;
+}
+
+.laptop-screen {
+    background: #0756a4;
+    color: white;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* New and existing student cards */
+.student-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px 2%;
+}
+
+.student-card {
+    border: 2px solid;
+    border-radius: 15px;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    min-height: 250px;
+}
+
+.new-student {
+    background: #e9f9ed;
+    border-color: #15983b;
+}
+
+.existing-student {
+    background: #e8f2ff;
+    border-color: #176bc5;
+}
+
+.student-icon {
+    font-size: 80px;
+}
+
+.student-content {
+    flex: 1;
+}
+
+.student-content h2 {
+    font-size: 25px;
+    margin: 10px 0;
+    text-align: left;
+    color: #092451;
+}
+
+.student-content p {
+    line-height: 1.5;
+}
+
+.student-content ul {
+    list-style: none;
+    margin: 12px 0;
+}
+
+.student-content li {
+    margin: 6px 0;
+    font-weight: bold;
+}
+
+.student-label {
+    position: absolute;
+    top: -12px;
+    right: 15px;
+    background: #079b37;
+    color: white;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.blue-label {
+    background: #1268ce;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.green-btn {
+    background: #079b37;
+}
+
+.blue-btn {
+    background: #075ac4;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Courses */
+.courses-section {
+    padding: 20px 2%;
+    text-align: center;
+}
+
+.courses-section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #092451;
+}
+
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.course-card {
+    background: white;
+    border: 2px solid #d5e0ed;
+    border-radius: 15px;
+    padding: 20px 10px;
+    transition: 0.3s;
+}
+
+.course-card span {
+    font-size: 45px;
+}
+
+.course-card h3 {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: #0874c9;
+}
+
+/* About */
+.about-section {
+    margin: 20px 2%;
+    padding: 25px;
+    background: #dceeff;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.about-section h2 {
+    margin-bottom: 20px;
+    color: #092451;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.about-container h3 {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+/* Footer */
+body:has(.navbar) footer {
+    background: #052653;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 2;
+}
+
+body:has(.navbar) footer a {
+    color: #ffe21c;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .dropdown-menu {
+        position: static;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .student-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .course-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .login-box {
+        padding: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-features {
+        justify-content: center;
+    }
+
+    .hero-features div {
+        border: none;
+    }
+
+    .student-card {
+        padding: 25px 12px;
+        gap: 10px;
+    }
+
+    .student-icon {
+        font-size: 48px;
+    }
+
+    .student-content h2 {
+        font-size: 19px;
+    }
+
+    .course-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101d3a, #2455a4);
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.enroll-btn {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 25px;
+    padding: 13px 30px;
+    background: #ffcc00;
+    color: #101d3a;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.registration-container {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    color: #18376b;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2455a4;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #18376b;
+}
+
+.note {
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+    font-size: 13px;
+}
+.success-message {
+    text-align: center;
+    padding: 30px 15px;
+    background: #e8f8ed;
+    border-radius: 10px;
+    color: #176b36;
+}
+
+.success-message h2 {
+    color: #176b36;
+    margin-bottom: 20px;
+}
+
+.success-message p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.success-message h3 {
+    margin-top: 20px;
+    color: #18376b;
+}
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 30px 15px;
+    background: #e8f8ed;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.success-message h2 {
+    color: #176b36;
+    margin-bottom: 20px;
+}
+
+.success-message p {
+    color: #333;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.success-message h3 {
+    color: #18376b;
+    margin-top: 20px;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101d3a, #2455a4);
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+/* Enroll Batch Button */
+.enroll-btn {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 25px;
+    padding: 13px 30px;
+    background: #ffcc00;
+    color: #101d3a;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.enroll-btn:hover {
+    background: #f0b900;
+}
+
+/* Registration Container */
+.registration-container {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    color: #18376b;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input and Dropdown */
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* Input Focus */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2455a4;
+    box-shadow: 0 0 5px rgba(36,85,164,0.3);
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #18376b;
+}
+
+/* Back to Home Button */
+.back-home-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #555;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.back-home-btn:hover {
+    background: #333;
+}
+
+/* Success Message */
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 30px 15px;
+    background: #e8f8ed;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.success-message h2 {
+    color: #176b36;
+    margin-bottom: 20px;
+}
+
+.success-message p {
+    color: #333;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.success-message h3 {
+    color: #18376b;
+    margin-top: 20px;
+}
+
+/* Footer Note */
+.note {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .registration-container {
+        width: 100%;
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    input,
+    select {
+        font-size: 14px;
+    }
+
+}

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT Student Registration</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="../css/enrollbatch.css">
+
+</head>
+
+<body>
+
+   
+    <div class="registration-container" id="registration">
+
+        <h2>Student Registration</h2>
+
+        <p class="subtitle">Join SVLT Online Training</p>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter 10 digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Available Courses *</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option value="Selenium with Java">Selenium with Java</option>
+                    <option value="Playwright with JavaScript">Playwright with JavaScript</option>
+                    <option value="Playwright with Java">Playwright with Java</option>
+                    <option value="Manual Testing">Manual Testing</option>
+                    <option value="API Testing">API Testing</option>
+                    <option value="Python Automation">Python Automation</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city"
+                    placeholder="Enter your city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country *</label>
+                <select id="country" required>
+                    <option value="">Select Country</option>
+                    <option value="India">India</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Registration
+            </button>
+
+            <a href="../html/mainpage.html" class="back-home-btn">
+                Back to Home
+            </a>
+
+        </form>
+
+    </div>
+    <!-- Success Message -->
+
+        <div id="successMessage" class="success-message">
+
+            <h2>Enrollment Completed!</h2>
+
+            <p>Thank you for registering with SVLT Online Training.</p>
+
+            <p>Our team will contact you soon.</p>
+
+            <h3>Learn • Practice • Lead</h3>
+
+            <a href="../html/mainpage.html" class="back-home-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    <!-- Connect JavaScript -->
+    <script src="../javascript/Enrollbatch.js"></script>
+
+</body>
+</html>

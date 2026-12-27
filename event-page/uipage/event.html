@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Hub</title>
+    <link rel="stylesheet" href="event.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            Event<span>Hub</span>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><button data-testid="homepage" onclick="showSection('home', this)">Home</button></li>
+                <li><button data-testid="events" onclick="showSection('events', this)">Events</button></li>
+                <li><button data-testid="bookingpage" onclick="showSection('booking', this)">Booking</button></li>
+                <li><button onclick="showSection('manageEvent', this)">Manage Event</button></li>
+                <li><button onclick="showSection('manageBooking', this)">Manage Booking</button></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HOME PAGE -->
+    <section id="home" class="section active">
+
+        <div class="hero">
+            <div class="hero-content">
+                <div class="tagline">DISCOVER • CONNECT • EXPERIENCE</div>
+
+                <h1>Find your next <span>great experience.</span></h1>
+
+                <p>
+                    Explore workshops, meetups and learning events.
+                    Create your events and manage registrations
+                    in a few clicks.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                YOUR NEXT<br>CHAPTER ✳
+            </div>
+        </div>
+
+        <div class="home-events">
+            <h2>Available Events</h2>
+            <p>Explore our latest events and experiences.</p>
+            <div id="homeEventList" class="event-list"></div>
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS PAGE -->
+    <section id="events" class="section">
+
+        <div class="page-heading">
+            <h2>Manage Events</h2>
+            <p>View all events and create new events.</p>
+        </div>
+
+        <div class="events-management">
+
+            <h3>All Events</h3>
+            <p>View and manage your registered events.</p>
+
+            <div id="createdEventList" class="event-list"></div>
+
+            <button
+                type="button"
+                class="add-event-btn"
+                onclick="openNewEventPage()">
+                + Add New Event
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEPARATE FULL-PAGE NEW EVENT FORM -->
+    <section id="newEvent" class="section">
+
+        <div class="page-heading">
+            <h2>Create New Event</h2>
+            <p>Enter the details below to register a new event.</p>
+        </div>
+
+        <div class="form-container">
+
+            <form id="eventForm">
+
+                <div class="form-group">
+                    <label for="eventName">Event Name *</label>
+                    <input
+                        type="text"
+                        id="eventName"
+                        placeholder="Enter event name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Event Description *</label>
+                    <textarea
+                        id="eventDescription"
+                        placeholder="Enter event description"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDateTime">Event Date & Time *</label>
+                    <input
+                        id="eventDateTime"
+                        name="eventDateTime"
+                        type="datetime-local"
+                        class="form-control"
+                        value=""
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input
+                        type="text"
+                        id="city"
+                        placeholder="Enter city"
+                        required>
+                </div>
+
+               <div class="form-group">
+                  <label for="category">Event Category *</label>
+
+                    <select id="category" required>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Training">Training</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Concert">Concert</option>
+                   </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="price">Price *</label>
+                        <input
+                            type="number"
+                            id="price"
+                            placeholder="Enter price"
+                            min="0"
+                            step="0.01"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seats">Seats *</label>
+                        <input
+                            type="number"
+                            id="seats"
+                            placeholder="Number of seats"
+                            min="1"
+                            step="1"
+                            required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Event
+                </button>
+
+                <button
+                    type="button"
+                    class="back-btn"
+                    onclick="closeNewEventPage()">
+                    Cancel
+                </button>
+
+                <div
+                    id="successMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING PAGE -->
+    <section id="booking" class="section">
+
+        <div class="page-heading">
+            <h2>Book Your Event Seat</h2>
+            <p>Complete your details to confirm your booking.</p>
+        </div>
+
+        <div class="booking-container">
+
+            <h3 id="bookingEventName">Select an event from Home page</h3>
+
+            <form id="seatBookingForm">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone"
+                        placeholder="Enter 10 digit phone number"
+                        pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email ID *</label>
+                    <input type="email" id="customerEmail"
+                        placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="numberOfSeats">Number of Seats *</label>
+                    <input type="number" id="numberOfSeats"
+                        placeholder="Enter number of seats"
+                        min="1" step="1" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+            <div id="bookingMessage" role="status" aria-live="polite"></div>
+
+            <div id="viewBookingContainer" style="display: none;">
+                <button type="button" class="submit-btn"
+                    onclick="viewMyBooking()">
+                    View Booking
+                </button>
+            </div>
+
+            <button type="button" class="back-btn"
+                onclick="showSection('home')">
+                Back to Home
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- MANAGE EVENT PAGE -->
+    
+<!-- MANAGE EVENT PAGE -->
+<section id="manageEvent" class="section">
+
+    <div class="page-heading">
+        <h2>Manage Events</h2>
+        <p>View and manage all created events.</p>
+    </div>
+
+    <div class="manage-events-panel">
+
+        <div class="manage-events-header">
+            <h3>All Events</h3>
+            <span id="manageEventTotal">0 total</span>
+        </div>
+
+        <div class="manage-events-toolbar">
+
+            <input
+                type="search"
+                id="manageEventSearch"
+                placeholder="Search events..."
+                oninput="filterManageEvents()">
+
+            <button
+                type="button"
+                class="add-event-btn"
+                onclick="openNewEventPage()">
+                + Add New Event
+            </button>
+
+        </div>
+
+        <div class="manage-events-table-wrap">
+
+            <table class="manage-events-table">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>City</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th>Seats</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="manageEventTableBody">
+                    <tr>
+                        <td colspan="7">Loading events...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- EDIT EVENT POPUP -->
+<div id="editEventModal" class="manage-event-modal">
+
+    <div class="manage-event-modal-content">
+
+        <h3>Edit Event</h3>
+
+        <input type="hidden" id="editEventId">
+
+        <label>Event Name</label>
+        <input type="text" id="editEventName" required>
+
+        <label>Description</label>
+        <textarea id="editEventDescription"></textarea>
+
+        <label>Category</label>
+        <input type="text" id="editEventCategory">
+
+        <label>Date & Time</label>
+        <input type="datetime-local" id="editEventDateTime" required>
+
+        <label>City</label>
+        <input type="text" id="editEventCity" required>
+
+        <label>Country</label>
+        <input type="text" id="editEventCountry" required>
+
+        <label>Price</label>
+        <input type="number" id="editEventPrice" min="0" required>
+
+        <label>Total Seats</label>
+        <input type="number" id="editEventSeats" min="1" required>
+
+        <div class="manage-event-modal-actions">
+
+            <button
+                type="button"
+                class="manage-save-btn"
+                onclick="saveEventChanges()">
+                Save Changes
+            </button>
+
+            <button
+                type="button"
+                class="manage-cancel-btn"
+                onclick="closeEditEventModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+    <!-- MANAGE BOOKING PAGE -->
+    <section id="manageBooking" class="section">
+
+        <div class="booking-header">
+
+            <div>
+                <h2>Manage Bookings</h2>
+                <p id="totalBookingCount">0 total bookings</p>
+            </div>
+
+            <select id="bookingStatusFilter"
+                onchange="displayAllBookings()"
+                aria-label="Filter bookings by status">
+
+                <option value="all">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+
+            </select>
+
+        </div>
+
+        <div class="reference-container">
+
+            <h3>Validate Booking Reference</h3>
+
+            <input type="text" id="searchBookingRef"
+                placeholder="Enter Booking Reference"
+                autocomplete="off">
+
+            <button type="button" class="submit-btn"
+                onclick="validateBookingReference()">
+                Validate Reference
+            </button>
+
+            <div id="validationMessage"
+                role="status" aria-live="polite"></div>
+
+        </div>
+
+        <div class="booking-table-container">
+
+            <table class="booking-table">
+
+                <thead>
+                    <tr>
+                        <th>REF</th>
+                        <th>CUSTOMER</th>
+                        <th>EVENT</th>
+                        <th>QTY</th>
+                        <th>TOTAL</th>
+                        <th>STATUS</th>
+                        <th>DATE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTableBody">
+                    <tr>
+                        <td colspan="8" class="empty-table">
+                            No bookings available yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+    <script src="event.js"></script>
+
+</body>
+</html>

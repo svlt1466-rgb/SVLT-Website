@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVLT QA Practice Platform - Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>SVLT</h1>
+            <h2>QA Practice Platform</h2>
+
+            <p class="subtitle">
+                Learn. Practice. Become an Automation Expert.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <button type="button"
+                            id="togglePassword">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <label>Select User Type:</label>
+
+                <div class="role-options">
+
+                    <label>
+                        <input type="radio"
+                            id="admin"
+                            name="userType"
+                            value="Admin">
+                        Admin
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                            id="user"
+                            name="userType"
+                            value="User">
+                        User
+                    </label>
+
+                </div>
+
+
+                <div class="options">
+                     <label class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember me</span>
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <p class="register">
+                Don't have an account?
+                <a href="../html/registration.html" id="registerLink">
+                    Create Account
+                </a>
+            </p>
+
+            <a href="../html/mainpage.html" class="back-home-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="../javascript/script.js"></script>
+
+</body>
+</html>
