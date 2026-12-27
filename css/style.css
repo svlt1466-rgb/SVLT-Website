@@ -993,3 +993,29 @@ select:focus {
     }
 
 }
+/* Window Handle Practice Navigation */
+/* Window Handle Navigation */
+.window-handle-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background: #1675cc;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+}
+
+.window-handle-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.window-handle-nav a:hover {
+    color: #ffcc00;
+}

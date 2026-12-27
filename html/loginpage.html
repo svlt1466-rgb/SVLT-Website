@@ -9,6 +9,16 @@
 </head>
 <body>
 
+    <!-- Top Navigation -->
+    <nav class="window-handle-nav">
+    <a href="../html/window-handle.html"
+       target="_blank"
+       id="windowHandleLink">
+        Window Handle Practice ↗
+    </a>
+</nav>
+</nav>
+
     <div class="login-container">
 
         <div class="login-box">
@@ -23,7 +33,9 @@
             <form id="loginForm">
 
                 <div class="form-group">
-                    <label for="email">Email Address *</label>
+                    <label for="email">Email
+                        <span class="required">*</span>
+                    </label>
                     <input
                         type="email"
                         id="email"
@@ -32,7 +44,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password *</label>
+                    <label for="password">Password
+                        <span class="required">*</span>
+                    </label>
 
                     <div class="password-box">
                         <input
@@ -70,11 +84,10 @@
 
                 </div>
 
-
                 <div class="options">
-                     <label class="remember-me">
-                    <input type="checkbox" id="rememberMe">
-                    <span>Remember me</span>
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
                     </label>
 
                     <a href="#" id="forgotPassword">
@@ -97,10 +110,7 @@
                 </a>
             </p>
 
-            <a href="../html/mainpage.html" class="back-home-btn">
-                Back to Home
-            </a>
-
+           
         </div>
 
     </div>

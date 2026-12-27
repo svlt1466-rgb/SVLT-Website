@@ -21,6 +21,13 @@ togglePassword.addEventListener("click", function () {
 
 });
 
+// Window Handle Practice Link
+const windowHandleLink = document.getElementById("windowHandleLink");
+
+windowHandleLink.addEventListener("click", function () {
+    console.log("Window Handle Practice link clicked");
+});
+
 // Login form submission
 loginForm.addEventListener("submit", function (event) {
 

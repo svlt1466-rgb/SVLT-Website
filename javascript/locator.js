@@ -1,172 +1,306 @@
+
 document.addEventListener("DOMContentLoaded", function () {
-  const get = (id) => document.getElementById(id);
 
-  // Clear text fields
-  get("clearFieldsBtn").addEventListener("click", function () {
-    ["username", "email", "password", "about"].forEach((id) => {
-      get(id).value = "";
-    });
-  });
+    const get = (id) => document.getElementById(id);
 
-  // Button locator practice
-  get("clickMeBtn").addEventListener("click", function () {
-    get("buttonMessage").textContent = "Click Me button clicked successfully!";
-  });
+    // =====================================
+    // 1. Button and Link Practice
+    // =====================================
 
-  get("doubleClickBtn").addEventListener("dblclick", function () {
-    get("buttonMessage").textContent = "Double-click event triggered!";
-  });
+    window.showMessage = function () {
+        get("buttonMessage").textContent =
+            "You clicked the button!";
+    };
 
-  get("rightClickBtn").addEventListener("contextmenu", function (event) {
-    event.preventDefault();
-    get("buttonMessage").textContent = "Right-click event triggered!";
-  });
+    window.disableSubmitButton = function () {
+        get("submitButton").disabled = true;
 
-  // Dynamic element practice
-  get("showHideBtn").addEventListener("click", function () {
-    const message = get("dynamicMessage");
-    const isHidden = message.hidden;
-    message.hidden = !isHidden;
-    this.textContent = message.hidden ? "Show Message" : "Hide Message";
-  });
+        get("buttonMessage").textContent =
+            "Submit button is disabled!";
+    };
 
-  get("changeTextBtn").addEventListener("click", function () {
-    get("dynamicMessage").textContent =
-      "The text has changed! Practise asserting this updated message.";
-  });
+    window.enableSubmitButton = function () {
+        get("submitButton").disabled = false;
 
-  get("enableBtn").addEventListener("click", function () {
-    get("dynamicInput").disabled = false;
-    get("dynamicInput").placeholder = "You can type now";
-    get("dynamicInput").focus();
-  });
+        get("buttonMessage").textContent =
+            "Submit button is enabled!";
+    };
 
-  // Dialog practice
-  get("alertBtn").addEventListener("click", function () {
-    alert("Hello! This is a sample alert.");
-    get("dialogMessage").textContent = "Alert was displayed and accepted.";
-  });
 
-  get("confirmBtn").addEventListener("click", function () {
-    const result = confirm("Do you want to continue?");
-    get("dialogMessage").textContent = result
-      ? "You selected OK."
-      : "You selected Cancel.";
-  });
+    // =====================================
+    // 2. Dynamic Elements Practice
+    // =====================================
 
-  get("promptBtn").addEventListener("click", function () {
-    const result = prompt("Please enter your name:");
-    get("dialogMessage").textContent = result === null
-      ? "You cancelled the prompt."
-      : "Hello, " + (result.trim() || "Learner") + "!";
-  });
+    window.showDynamicElement = function () {
+        get("dynamicText").style.display = "block";
+    };
 
-  // File upload feedback
-  get("uploadFile").addEventListener("change", function () {
-    const file = this.files && this.files[0];
-    get("fileMessage").textContent = file
-      ? "Selected file: " + file.name
-      : "No file selected.";
-  });
+    window.hideDynamicElement = function () {
+        get("dynamicText").style.display = "none";
+    };
 
-  // Practice form validation and success message
-  get("practiceForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+    window.addNewElement = function () {
+        const container = get("dynamicContainer");
 
-    if (!this.checkValidity()) {
-      this.reportValidity();
-      return;
-    }
+        const newElement = document.createElement("p");
 
-    get("formMessage").textContent = "Practice form submitted successfully!";
-    get("formMessage").classList.add("success-message");
-  });
+        newElement.textContent =
+            "New Element Added Successfully!";
 
-  // Dependent dynamic dropdown practice
-  const locationData = {
-    India: {
-      Karnataka: ["Bangalore", "Mysore", "Vijayapura"],
-      Telangana: ["Hyderabad", "Warangal"],
-      TamilNadu: ["Chennai", "Coimbatore"]
-    },
-    USA: {
-      California: ["Los Angeles", "San Francisco"],
-      Texas: ["Houston", "Austin"],
-      Florida: ["Miami", "Orlando"]
-    },
-    Australia: {
-      "New South Wales": ["Sydney", "Newcastle"],
-      Victoria: ["Melbourne", "Geelong"],
-      Queensland: ["Brisbane", "Gold Coast"]
-    }
-  };
+        newElement.className = "dynamic-item";
 
-  const countryDropdown = get("countryDropdown");
-  const stateDropdown = get("stateDropdown");
-  const dynamicCityDropdown = get("dynamicCityDropdown");
-  const dropdownMessage = get("dropdownMessage");
+        container.appendChild(newElement);
+    };
 
-  function resetSelect(selectElement, placeholder) {
-    selectElement.innerHTML = "";
-    const option = document.createElement("option");
-    option.value = "";
-    option.textContent = placeholder;
-    selectElement.appendChild(option);
-  }
 
-  countryDropdown.addEventListener("change", function () {
-    const country = this.value;
+    // =====================================
+    // 3. Alert Practice
+    // =====================================
 
-    resetSelect(stateDropdown, "-- Select state --");
-    resetSelect(dynamicCityDropdown, "-- Select state first --");
-    stateDropdown.disabled = true;
-    dynamicCityDropdown.disabled = true;
+    window.confirmAction = function () {
+        const result = confirm(
+            "Do you want to continue?"
+        );
 
-    if (!country) {
-      resetSelect(stateDropdown, "-- Select country first --");
-      dropdownMessage.textContent = "Select a country to load its states.";
-      return;
-    }
+        get("alertMessage").textContent = result
+            ? "You selected OK."
+            : "You selected Cancel.";
+    };
 
-    Object.keys(locationData[country]).forEach(function (state) {
-      const option = document.createElement("option");
-      option.value = state;
-      option.textContent = state;
-      stateDropdown.appendChild(option);
+    window.promptAction = function () {
+        const result = prompt(
+            "Please enter your name:"
+        );
+
+        get("alertMessage").textContent =
+            result === null
+                ? "You cancelled the prompt."
+                : "Hello, " + (result.trim() || "Learner") + "!";
+    };
+
+
+    // =====================================
+    // 4. File Upload Practice
+    // =====================================
+
+    get("uploadFile").addEventListener("change", function () {
+
+        const file = this.files && this.files[0];
+
+        if (file) {
+            console.log("Selected file: " + file.name);
+        }
+
     });
 
-    stateDropdown.disabled = false;
-    dropdownMessage.textContent = "States loaded for " + country + ".";
-  });
 
-  stateDropdown.addEventListener("change", function () {
-    const country = countryDropdown.value;
-    const state = this.value;
+    // =====================================
+    // 5. Form Validation Practice
+    // =====================================
 
-    resetSelect(dynamicCityDropdown, "-- Select city --");
-    dynamicCityDropdown.disabled = true;
+    get("practiceForm").addEventListener("submit", function (event) {
 
-    if (!country || !state) {
-      dropdownMessage.textContent = "Select a state to load its cities.";
-      return;
-    }
+        event.preventDefault();
 
-    locationData[country][state].forEach(function (city) {
-      const option = document.createElement("option");
-      option.value = city;
-      option.textContent = city;
-      dynamicCityDropdown.appendChild(option);
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+
+        get("formMessage").textContent =
+            "Practice form submitted successfully!";
+
+        get("formMessage").classList.add("success-message");
+
     });
 
-    dynamicCityDropdown.disabled = false;
-    dropdownMessage.textContent = "Cities loaded for " + state + ".";
-  });
 
-  dynamicCityDropdown.addEventListener("change", function () {
-    dropdownMessage.textContent = this.value
-      ? "Selected location: " + countryDropdown.value + " → " +
-        stateDropdown.value + " → " + this.value
-      : "Choose a city.";
-  });
+    // =====================================
+    // 6. Dependent Dynamic Dropdown
+    // =====================================
+
+    const locationData = {
+
+        India: {
+            Karnataka: [
+                "Bangalore",
+                "Mysore",
+                "Vijayapura"
+            ],
+
+            Telangana: [
+                "Hyderabad",
+                "Warangal"
+            ],
+
+            TamilNadu: [
+                "Chennai",
+                "Coimbatore"
+            ]
+        },
+
+        USA: {
+            California: [
+                "Los Angeles",
+                "San Francisco"
+            ],
+
+            Texas: [
+                "Houston",
+                "Austin"
+            ],
+
+            Florida: [
+                "Miami",
+                "Orlando"
+            ]
+        },
+
+        Australia: {
+            "New South Wales": [
+                "Sydney",
+                "Newcastle"
+            ],
+
+            Victoria: [
+                "Melbourne",
+                "Geelong"
+            ],
+
+            Queensland: [
+                "Brisbane",
+                "Gold Coast"
+            ]
+        }
+
+    };
+
+
+    const countryDropdown = get("countryDropdown");
+
+    const stateDropdown = get("stateDropdown");
+
+    const dynamicCityDropdown = get("dynamicCityDropdown");
+
+    const dropdownMessage = get("dropdownMessage");
+
+
+    // Reset Dropdown Options
+    function resetSelect(selectElement, placeholder) {
+
+        selectElement.innerHTML = "";
+
+        const option = document.createElement("option");
+
+        option.value = "";
+
+        option.textContent = placeholder;
+
+        selectElement.appendChild(option);
+
+    }
+
+
+    // Country Selection
+    countryDropdown.addEventListener("change", function () {
+
+        const country = this.value;
+
+        resetSelect(stateDropdown, "-- Select State --");
+
+        resetSelect(
+            dynamicCityDropdown,
+            "-- Select State First --"
+        );
+
+        stateDropdown.disabled = true;
+
+        dynamicCityDropdown.disabled = true;
+
+        if (!country) {
+
+            dropdownMessage.textContent =
+                "Select a country to load its states.";
+
+            return;
+
+        }
+
+        Object.keys(locationData[country]).forEach(function (state) {
+
+            const option = document.createElement("option");
+
+            option.value = state;
+
+            option.textContent = state;
+
+            stateDropdown.appendChild(option);
+
+        });
+
+        stateDropdown.disabled = false;
+
+        dropdownMessage.textContent =
+            "States loaded for " + country + ".";
+
+    });
+
+
+    // State Selection
+    stateDropdown.addEventListener("change", function () {
+
+        const country = countryDropdown.value;
+
+        const state = this.value;
+
+        resetSelect(
+            dynamicCityDropdown,
+            "-- Select City --"
+        );
+
+        dynamicCityDropdown.disabled = true;
+
+        if (!country || !state) {
+
+            dropdownMessage.textContent =
+                "Select a state to load its cities.";
+
+            return;
+
+        }
+
+        locationData[country][state].forEach(function (city) {
+
+            const option = document.createElement("option");
+
+            option.value = city;
+
+            option.textContent = city;
+
+            dynamicCityDropdown.appendChild(option);
+
+        });
+
+        dynamicCityDropdown.disabled = false;
+
+        dropdownMessage.textContent =
+            "Cities loaded for " + state + ".";
+
+    });
+
+
+    // City Selection
+    dynamicCityDropdown.addEventListener("change", function () {
+
+        dropdownMessage.textContent = this.value
+
+            ? "Selected location: " +
+              countryDropdown.value + " → " +
+              stateDropdown.value + " → " +
+              this.value
+
+            : "Choose a city.";
+
+    });
 
 });

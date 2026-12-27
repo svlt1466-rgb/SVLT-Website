@@ -111,13 +111,14 @@
             Submit
         </button>
 
-        <button id="doubleClickButton" type="button"
-                ondblclick="doubleClickMessage()">
-            Double Click Me
+        <button id="disableButton" type="button"
+                onclick="disableSubmitButton()">
+            Disable Submit
         </button>
 
-        <button id="disabledButton" type="button" disabled>
-            Disabled Button
+        <button id="enableButton" type="button"
+                onclick="enableSubmitButton()">
+            Enable Submit
         </button>
 
         <p id="buttonMessage" aria-live="polite"></p>
@@ -289,21 +290,10 @@
             <option value="Australia">Australia</option>
         </select>
 
-        <label for="stateDropdown">Select State</label>
-        <select id="stateDropdown" disabled>
-            <option value="">-- Select State --</option>
-        </select>
-
-        <label for="dynamicCityDropdown">Select City</label>
-        <select id="dynamicCityDropdown" disabled>
-            <option value="">-- Select City --</option>
-        </select>
-
+        
         <p id="dropdownMessage" aria-live="polite"></p>
     </section>
-    <a href="../html/mainpage.html" class="back-home-btn">
-        Back to Home
-    </a>
+
 
 </main>
 
