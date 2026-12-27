@@ -40,26 +40,19 @@
         <h2>2. Radio Button Practice</h2>
 
         <p>Select your role:</p>
-        <label>
+        <label id="admin" class="radio button selection">Admin</label>
             <input type="radio" name="role" id="admin" value="Admin">
-            Admin
-        </label>
 
-        <label>
+        <label id="user" class="radio button selection">User</label>
             <input type="radio" name="role" id="user" value="User">
-            User
-        </label>
 
         <p>Select your experience:</p>
-        <label>
+        <label id="fresher" class="radio button">Fresher</label>
             <input type="radio" name="experience" value="Fresher">
-            Fresher
-        </label>
 
-        <label>
+        <label id="experienced" class="radio button">Experienced</label>
             <input type="radio" name="experience" value="Experienced">
-            Experienced
-        </label>
+            
     </section>
 
     <!-- 3. Checkbox Practice -->
@@ -67,25 +60,17 @@
         <h2>3. Checkbox Practice</h2>
 
         <p>Select your skills:</p>
-        <label>
+        <label id="java" class="checkbox test">Java</label>
             <input type="checkbox" id="java" value="Java">
-            Java
-        </label>
 
-        <label>
+        <label id="selenium" class="checkbox test">Selenium</label>
             <input type="checkbox" id="selenium" value="Selenium">
-            Selenium
-        </label>
 
-        <label>
+        <label id="playwright" class="checkbox test">Playwright</label>
             <input type="checkbox" id="playwright" value="Playwright">
-            Playwright
-        </label>
 
-        <label>
+        <label id="api" class="checkbox test">API Testing</label>
             <input type="checkbox" id="api" value="API Testing">
-            API Testing
-        </label>
     </section>
 
     <!-- 4. Dropdown Practice -->
@@ -134,23 +119,15 @@
         <h2>6. Dynamic Elements</h2>
 
         <button id="showButton" type="button"
-                onclick="showDynamicElement()">
-            Show Element
-        </button>
+                onclick="showDynamicElement()">Show Element</button>
 
         <button id="hideButton" type="button"
-                onclick="hideDynamicElement()">
-            Hide Element
-        </button>
+                onclick="hideDynamicElement()">Hide Element</button>
 
-        <p id="dynamicText" style="display:none;">
-            Welcome to SVLT Automation Practice!
-        </p>
+        <p id="dynamicText" style="display:none;">Welcome to SVLT Automation Practice!</p>
 
         <button id="addButton" type="button"
-                onclick="addNewElement()">
-            Add New Element
-        </button>
+                onclick="addNewElement()">Add New Element</button>
 
         <div id="dynamicContainer"></div>
     </section>
@@ -205,17 +182,11 @@
     <section>
         <h2>8. Alert Practice</h2>
 
-        <button type="button" onclick="alert('Welcome to SVLT!')">
-            Alert
-        </button>
+        <button type="button" onclick="alert('Welcome to SVLT!')">Alert</button>
 
-        <button type="button" onclick="confirmAction()">
-            Confirm
-        </button>
+        <button type="button" onclick="confirmAction()">Confirm</button>
 
-        <button type="button" onclick="promptAction()">
-            Prompt
-        </button>
+        <button type="button" onclick="promptAction()">Prompt</button>
 
         <p id="alertMessage" aria-live="polite"></p>
     </section>
