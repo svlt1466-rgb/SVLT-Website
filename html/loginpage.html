@@ -1,21 +1,26 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SVLT QA Practice Platform - Login</title>
+
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <!-- Top Navigation -->
     <nav class="window-handle-nav">
-    <a href="../html/window-handle.html"
-       target="_blank"
-       id="windowHandleLink">Window Handle Practice</a>
-</nav>
-</nav>
+        <a href="../html/window-handle.html"
+           target="_blank"
+           id="windowHandleLink">
+            Window Handle Practice
+        </a>
+    </nav>
 
     <div class="login-container">
 
@@ -24,71 +29,116 @@
             <h1>SVLT</h1>
             <h2>QA Practice Platform</h2>
 
-            <p class="subtitle">Learn. Practice. Become an Automation Expert.</p>
+            <p class="subtitle">
+                Learn. Practice. Become an Automation Expert.
+            </p>
 
             <form id="loginForm">
 
+                <!-- Email -->
                 <div class="form-group">
+
                     <label for="email">Email</label>
+
                     <input
                         type="email"
                         id="email"
                         placeholder="Enter your email"
                         required>
+
                 </div>
 
+                <!-- Password -->
                 <div class="form-group">
+
                     <label for="password">Password</label>
 
                     <div class="password-box">
+
                         <input
                             type="password"
                             id="password"
                             placeholder="Enter your password"
                             required>
 
+                        <button
+                            type="button"
+                            id="togglePassword">
+                            Show
+                        </button>
+
                     </div>
-                </div>
-
-                <label>Select User Type:</label>
-
-                <div class="role-options">
-
-                    <label id="admin" class="radio button selection">Admin</label>
-                        <input type="radio"
-                            id="admin"
-                            name="userType"
-                            value="Admin">
-
-                    <label id="user" class="radio button selection">User</label>
-                        <input type="radio"
-                            id="user"
-                            name="userType"
-                            value="User">
 
                 </div>
 
+                <!-- User Type -->
+                <div class="form-group">
+
+                    <label>Select User Type:</label>
+
+                    <div class="role-options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="userType"
+                                value="Admin"
+                                required>
+                            Admin
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="userType"
+                                value="User"
+                                required>
+                            User
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- Options -->
                 <div class="options">
+
                     <label class="remember-me">
-                        <input type="checkbox" id="rememberMe">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe">
+
                         <span>Remember me</span>
+
                     </label>
 
-                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
                 </div>
 
-                <button type="submit" class="login-btn">Login</button>
+                <!-- Login -->
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
 
                 <p id="message"></p>
 
             </form>
 
+            <!-- Registration -->
             <p class="register">
+
                 Don't have an account?
-                <a href="../html/registration.html" id="registerLink">Create Account</a>
+
+                <a href="../html/registration.html" id="registerLink">
+                    Create Account
+                </a>
+
             </p>
 
-           
         </div>
 
     </div>
