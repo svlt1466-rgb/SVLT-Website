@@ -40,28 +40,32 @@
         <h2>2. Radio Button Practice</h2>
 
         <p>Select your role:</p>
-        <div>
-            <label id="admin" class="radio button selection">Admin</label>
+
+    <div>
+        <label for="admin">
             <input type="radio" name="role" id="admin" value="Admin">
-        </div>
-        
-        <div>
-            <label id="user" class="radio button selection">User</label>
+            Admin
+        </label>
+
+        <label for="user">
             <input type="radio" name="role" id="user" value="User">
-        </div>
+            User
+        </label>
+    </div>
 
-        <p>Select your experience:</p>
-        <div>
-            <div>
-                <label id="fresher" class="radio button">Fresher</label>
-                <input type="radio" name="experience" value="Fresher">
-            </div>
+    <p>Select your experience:</p>
 
-            <div>
-                <label id="experienced" class="radio button">Experienced</label>
-                <input type="radio" name="experience" value="Experienced">
-            </div>
-        </div>
+    <div>
+        <label for="fresher">
+            <input type="radio" name="experience" id="fresher" value="Fresher">
+            Fresher
+        </label>
+
+        <label for="experienced">
+            <input type="radio" name="experience" id="experienced" value="Experienced">
+            Experienced
+        </label>
+    </div>
     </section>
 
     <!-- 3. Checkbox Practice -->
@@ -69,17 +73,28 @@
         <h2>3. Checkbox Practice</h2>
 
         <p>Select your skills:</p>
-        <label id="java" class="checkbox test">Java</label>
-            <input type="checkbox" id="java" value="Java">
+        <div>
+    <label>
+        <input type="checkbox" id="java" value="Java">
+        Java
+    </label>
 
-        <label id="selenium" class="checkbox test">Selenium</label>
-            <input type="checkbox" id="selenium" value="Selenium">
+    <label>
+        <input type="checkbox" id="selenium" value="Selenium">
+        Selenium
+    </label>
 
-        <label id="playwright" class="checkbox test">Playwright</label>
-            <input type="checkbox" id="playwright" value="Playwright">
+    <label>
+        <input type="checkbox" id="playwright" value="Playwright">
+        Playwright
+    </label>
 
-        <label id="api" class="checkbox test">API Testing</label>
-            <input type="checkbox" id="api" value="API Testing">
+    <label>
+        <input type="checkbox" id="api" value="API Testing">
+        API Testing
+    </label>
+    </div>
+
     </section>
 
     <!-- 4. Dropdown Practice -->
@@ -279,9 +294,7 @@
 
     <div class="hover-menu-container">
 
-        <div id="coursesMenu" class="hover-menu">
-            Courses
-        </div>
+        <div id="coursesMenu" class="hover-menu">Courses</div>
 
         <div id="coursesSubmenu" class="hover-submenu">
 
