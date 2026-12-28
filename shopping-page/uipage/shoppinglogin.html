@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT Electronics - Login</title>
+
+    <link rel="stylesheet" href="shopping.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>SVLT Electronics</h1>
+
+            <h2>Welcome Back!</h2>
+
+            <p>Login to continue shopping.</p>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Enter username"
+                    required>
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required>
+
+                <button type="submit" class="primary-btn">
+                    Login
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+            <!-- Demo Login Credentials at Bottom -->
+            <div class="test-credentials">
+
+                <h3>Login Credentials</h3>
+
+                <p>
+                    Username: <strong>svltacademy</strong>
+                </p>
+
+                <p>
+                    Password: <strong>Learning@100</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./auth.js"></script>
+
+</body>
+</html>

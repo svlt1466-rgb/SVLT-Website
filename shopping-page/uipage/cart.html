@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT Electronics - Shopping Cart</title>
+
+    <link rel="stylesheet" href="shopping.css">
+
+    <style>
+        .cart-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .cart-page-title {
+            margin-bottom: 25px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cart-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-product img {
+            width: 95px;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-product-info {
+            flex: 1;
+        }
+
+        .cart-product-info h3 {
+            margin: 0 0 8px;
+        }
+
+        .cart-product-price {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .quantity-control button {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: #f8fafc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .quantity-control span {
+            font-weight: 700;
+        }
+
+        .remove-product {
+            border: none;
+            background: none;
+            color: #dc2626;
+            cursor: pointer;
+            margin-top: 10px;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 16px 0;
+        }
+
+        .grand-total {
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .cart-action-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            box-sizing: border-box;
+        }
+
+        .continue-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty-cart p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 750px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-product {
+                flex-wrap: wrap;
+            }
+
+            .cart-product img {
+                width: 75px;
+                height: 75px;
+            }
+
+            .cart-item-total {
+                width: 100%;
+                text-align: right;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="top-strip">
+        Welcome to SVLT Electronics | Your Shopping Cart
+    </div>
+
+    <main class="cart-page">
+
+        <a href="shopping.html" class="continue-link">
+            ← Continue Shopping
+        </a>
+
+        <div class="cart-page-title">
+            <h1>Shopping Cart</h1>
+            <p>Review your products before proceeding to checkout.</p>
+        </div>
+
+        <!-- Cart Content -->
+        <div id="cartContent" class="cart-layout">
+
+            <!-- Products -->
+            <section class="cart-card">
+
+                <h2>
+                    Your Products
+                    <span id="cartCount"></span>
+                </h2>
+
+                <div id="cartProducts"></div>
+
+            </section>
+
+            <!-- Order Summary -->
+            <section class="cart-card">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <b id="cartSubtotal">₹0</b>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <b>FREE</b>
+                </div>
+
+                <div class="summary-row grand-total">
+                    <span>Total</span>
+                    <b id="cartTotal">₹0</b>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn cart-action-btn"
+                    id="proceedCheckout"
+                >
+                    Proceed to Checkout →
+                </button>
+
+                <a
+                    href="shopping.html"
+                    class="back-shopping cart-action-btn"
+                >
+                    Continue Shopping
+                </a>
+
+            </section>
+
+        </div>
+
+        <!-- Empty Cart -->
+        <section id="emptyCart" class="cart-card empty-cart hidden">
+
+            <h2>Your Cart is Empty!</h2>
+
+            <p>
+                You haven't added any products to your cart yet.
+            </p>
+
+            <a href="shopping.html" class="primary-btn">
+                Start Shopping →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // =====================================
+        // LOGIN VERIFICATION
+        // =====================================
+
+        const loggedInUser = JSON.parse(
+            localStorage.getItem("loggedInUser") || "null"
+        );
+
+        if (!loggedInUser || !loggedInUser.username) {
+
+            window.location.replace("shoppinglogin.html");
+
+        }
+
+
+        // =====================================
+        // PRODUCT INFORMATION
+        // =====================================
+
+        const products = [
+            {
+                id: 101,
+                name: "Realme Narzo 70 Pro 5G",
+                price: 18999,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"
+            },
+            {
+                id: 102,
+                name: "Realme GT 6T 5G",
+                price: 29999,
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700&q=85"
+            },
+            {
+                id: 103,
+                name: "Redmi Note 12 Pro 5G",
+                price: 24999,
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=85"
+            },
+            {
+                id: 104,
+                name: "Redmi Note 13 Pro 5G",
+                price: 25999,
+                image: "https://images.unsplash.com/photo-1598327105666-5e4a5f4a4b7d?w=700&q=85"
+            },
+            {
+                id: 105,
+                name: "Samsung Galaxy S24",
+                price: 59999,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"
+            },
+            {
+                id: 106,
+                name: "Samsung Galaxy A55 5G",
+                price: 36999,
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700&q=85"
+            },
+            {
+                id: 107,
+                name: "Apple iPhone 15 Pro",
+                price: 109900,
+                image: "https://images.unsplash.com/photo-1696446701796-da61225697cc?w=700&q=85"
+            },
+            {
+                id: 108,
+                name: "Apple iPhone 15",
+                price: 69900,
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=700&q=85"
+            },
+            {
+                id: 109,
+                name: "Nokia G42 5G",
+                price: 12999,
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=85"
+            },
+            {
+                id: 110,
+                name: "Nokia X30 5G",
+                price: 24999,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"
+            }
+        ];
+
+
+        // =====================================
+        // VARIABLES
+        // =====================================
+
+        const money = value =>
+            new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            }).format(value);
+
+
+        let cart = JSON.parse(
+            localStorage.getItem("svltCart") || "[]"
+        );
+
+
+        // =====================================
+        // SAVE CART
+        // =====================================
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "svltCart",
+                JSON.stringify(cart)
+            );
+
+        }
+
+
+        // =====================================
+        // GET CART DETAILS
+        // =====================================
+
+        function getCartDetails() {
+
+            return cart.map(item => {
+
+                const product = products.find(
+                    p => p.id === Number(item.id)
+                );
+
+                const qty = Number(item.qty);
+
+                if (
+                    !product ||
+                    !Number.isInteger(qty) ||
+                    qty <= 0
+                ) {
+                    return null;
+                }
+
+                return {
+                    ...product,
+                    qty: qty
+                };
+
+            }).filter(Boolean);
+
+        }
+
+
+        // =====================================
+        // RENDER CART PRODUCTS
+        // =====================================
+
+        function renderCart() {
+
+            const items = getCartDetails();
+
+            const cartContent =
+                document.getElementById("cartContent");
+
+            const emptyCart =
+                document.getElementById("emptyCart");
+
+            if (items.length === 0) {
+
+                cartContent.classList.add("hidden");
+
+                emptyCart.classList.remove("hidden");
+
+                return;
+
+            }
+
+            cartContent.classList.remove("hidden");
+
+            emptyCart.classList.add("hidden");
+
+
+            // Product count
+            const count = items.reduce(
+                (sum, item) => sum + item.qty,
+                0
+            );
+
+            document.getElementById("cartCount").textContent =
+                `(${count} items)`;
+
+
+            // Product display
+            document.getElementById("cartProducts").innerHTML =
+                items.map(item => `
+
+                    <div class="cart-product">
+
+                        <img
+                            src="${item.image}"
+                            alt="${item.name}"
+                        >
+
+                        <div class="cart-product-info">
+
+                            <h3>${item.name}</h3>
+
+                            <div class="cart-product-price">
+                                ${money(item.price)}
+                            </div>
+
+                            <div class="quantity-control">
+
+                                <button
+                                    type="button"
+                                    data-qty="${item.id}"
+                                    data-change="-1"
+                                >
+                                    −
+                                </button>
+
+                                <span>${item.qty}</span>
+
+                                <button
+                                    type="button"
+                                    data-qty="${item.id}"
+                                    data-change="1"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="remove-product"
+                                data-remove="${item.id}"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                        <div class="cart-item-total">
+                            ${money(item.price * item.qty)}
+                        </div>
+
+                    </div>
+
+                `).join("");
+
+
+            // Calculate subtotal
+            const subtotal = items.reduce(
+                (sum, item) =>
+                    sum + item.price * item.qty,
+                0
+            );
+
+
+            document.getElementById("cartSubtotal").textContent =
+                money(subtotal);
+
+            document.getElementById("cartTotal").textContent =
+                money(subtotal);
+
+        }
+
+
+        // =====================================
+        // QUANTITY AND REMOVE EVENTS
+        // =====================================
+
+        document.addEventListener("click", function(event) {
+
+            const quantityButton =
+                event.target.closest("[data-qty]");
+
+            if (quantityButton) {
+
+                const id = Number(quantityButton.dataset.qty);
+
+                const change =
+                    Number(quantityButton.dataset.change);
+
+                const item = cart.find(
+                    p => Number(p.id) === id
+                );
+
+                if (item) {
+
+                    item.qty = Number(item.qty) + change;
+
+                    if (item.qty <= 0) {
+
+                        cart = cart.filter(
+                            p => Number(p.id) !== id
+                        );
+
+                    }
+
+                }
+
+                saveCart();
+
+                renderCart();
+
+                return;
+
+            }
+
+
+            const removeButton =
+                event.target.closest("[data-remove]");
+
+            if (removeButton) {
+
+                const id = Number(removeButton.dataset.remove);
+
+                cart = cart.filter(
+                    item => Number(item.id) !== id
+                );
+
+                saveCart();
+
+                renderCart();
+
+            }
+
+        });
+
+
+        // =====================================
+        // PROCEED TO CHECKOUT
+        // =====================================
+
+        document.getElementById("proceedCheckout")
+            .addEventListener("click", function() {
+
+                if (getCartDetails().length === 0) {
+
+                    alert("Your cart is empty!");
+
+                    return;
+
+                }
+
+                saveCart();
+
+                window.location.href = "checkout.html";
+
+            });
+
+
+        // =====================================
+        // INITIAL PAGE LOAD
+        // =====================================
+
+        renderCart();
+
+    </script>
+
+</body>
+</html>

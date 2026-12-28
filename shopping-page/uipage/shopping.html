@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SVLT Electronics Store - shop Realme, Redmi, Samsung, Apple iPhone and Nokia smartphones.">
+
+    <title>SVLT Electronics Store - Mobile Shopping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="shopping.css">
+
+    <!-- Login Session Verification -->
+    <script>
+        const loggedInUser = JSON.parse(
+            localStorage.getItem("loggedInUser")
+        );
+
+        if (!loggedInUser || !loggedInUser.username) {
+            window.location.replace("shoppinglogin.html");
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-strip">
+        Welcome to SVLT Electronics
+        <span> | </span>
+        Explore Your Favourite Smartphones
+    </div>
+
+    <!-- Header Section -->
+    <header class="site-header">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">S</span>
+
+            <span>
+                SVLT
+                <span class="brand-light">electronics</span>
+            </span>
+        </a>
+
+        <!-- Search Form -->
+        <form class="search-box" id="searchForm">
+
+            <span aria-hidden="true">⌕</span>
+
+            <input
+            id="searchInput"
+            type="search"
+            placeholder="Search mobiles by product name..."
+            aria-label="Search mobiles by product name"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <!-- Header Actions -->
+        <nav class="header-actions" aria-label="Main navigation">
+
+            <span id="welcomeUser">
+                Welcome!
+            </span>
+
+            <button
+                class="icon-action"
+                id="wishlistNav"
+                aria-label="Show wishlist"
+            >
+                ♡ <span>Wishlist</span>
+            </button>
+
+            <button
+                class="icon-action cart-nav"
+                id="cartNav"
+                aria-label="Open cart"
+            >
+                ▣ <span>Cart</span>
+                <b id="cartCount">0</b>
+            </button>
+
+            <!-- Logout Button -->
+            <button
+                class="icon-action"
+                id="logoutBtn"
+                type="button"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    SMARTPHONE COLLECTION 2026
+                </span>
+
+                <h1>
+                    Find your<br>
+                    <em>perfect mobile.</em>
+                </h1>
+
+                <p>
+                    Explore the latest smartphones from Realme,
+                    Redmi, Samsung, Apple and Nokia.
+                    Find your favourite mobile at great prices.
+                </p>
+
+                <button class="primary-btn" id="shopNow">
+                    Explore mobiles
+                    <span>→</span>
+                </button>
+
+                <div class="hero-note">
+                    <span class="note-dot"></span>
+                    Latest smartphones. Great deals. Easy shopping.
+                </div>
+
+            </div>
+
+            <!-- Hero Illustration -->
+            <div class="hero-art" aria-label="Featured smartphones">
+
+                <div class="art-glow"></div>
+
+                <div class="art-card art-phone">
+                    <div class="phone-screen">
+                        <span>09:41</span>
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="floating-tag">
+                    NEW<br>
+                    <b>MOBILES</b>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits" aria-label="Shopping benefits">
+
+            <div>
+                <span class="benefit-icon">↗</span>
+                <p>
+                    <b>Fast delivery</b>
+                    <small>Across India</small>
+                </p>
+            </div>
+
+            <div>
+                <span class="benefit-icon">◇</span>
+                <p>
+                    <b>Quality mobiles</b>
+                    <small>Multiple brands</small>
+                </p>
+            </div>
+
+            <div>
+                <span class="benefit-icon">↺</span>
+                <p>
+                    <b>Easy returns</b>
+                    <small>7-day return window</small>
+                </p>
+            </div>
+
+            <div>
+                <span class="benefit-icon">♧</span>
+                <p>
+                    <b>Secure shopping</b>
+                    <small>Demo storefront</small>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Products Section -->
+        <section
+            class="shop-section products-section"
+            id="products"
+        >
+
+            <div class="section-heading product-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        HANDPICKED FOR YOU
+                    </span>
+
+                    <h2 id="productsTitle">
+                        Popular Mobiles
+                    </h2>
+
+                    <p class="muted" id="resultCount">
+                        Explore our latest smartphones.
+                    </p>
+
+                </div>
+
+                <!-- Sort Products -->
+                <label class="sort-control">
+
+                    Sort by
+
+                    <select id="sortSelect">
+
+                        <option value="featured">Featured</option>
+
+                        <option value="low">
+                            Price: low to high
+                        </option>
+
+                        <option value="high">
+                            Price: high to low
+                        </option>
+
+                        <option value="name">
+                            Name: A to Z
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <!-- Active Filters -->
+            <div class="active-filter-row">
+
+                <button
+                    id="clearFilter"
+                    class="clear-filter hidden"
+                >
+                    Clear filters ×
+                </button>
+
+            </div>
+
+            <!-- Product Grid -->
+            <div
+                class="product-grid"
+                id="productGrid"
+            ></div>
+
+            <!-- Empty State -->
+            <div
+                class="empty-state hidden"
+                id="emptyState"
+            >
+
+                <span>⌕</span>
+
+                <h3>No mobiles found</h3>
+
+                <p>
+                    Try searching with another product name.
+                </p>
+
+                <button
+                    class="secondary-btn"
+                    id="resetShop"
+                >
+                    Show all mobiles
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+
+            <div>
+
+                <span class="eyebrow">
+                    STAY IN THE LOOP
+                </span>
+
+                <h2>Good mobiles. Great updates.</h2>
+
+                <p>
+                    Get mobile product news and special offers
+                    in your inbox.
+                </p>
+
+            </div>
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <button class="primary-btn" type="submit">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p
+                class="newsletter-message"
+                id="newsletterMessage"
+                role="status"
+            ></p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+
+        <a class="brand footer-brand" href="#">
+
+            <span class="brand-mark">S</span>
+
+            <span>
+                SVLT
+                <span class="brand-light">electronics</span>
+            </span>
+
+        </a>
+
+        <p>
+            A mobile shopping demo e-commerce frontend
+            built for software testing practice.
+        </p>
+
+        <div>
+
+            <a href="#shop">Shop Mobiles</a>
+
+            <a href="#products">Mobiles</a>
+
+            <a href="mailto:hello@example.com">Contact</a>
+
+        </div>
+
+        <small>
+            © <span id="year"></span>
+            SVLT Electronics Store. Demo project.
+        </small>
+
+    </footer>
+
+    <!-- Background Overlay -->
+    <div
+        class="overlay hidden"
+        id="overlay"
+    ></div>
+
+    <!-- Shopping Cart Drawer -->
+    <aside
+        class="cart-drawer"
+        id="cartDrawer"
+        aria-label="Shopping cart"
+        aria-hidden="true"
+    >
+
+        <div class="drawer-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR SELECTION
+                </span>
+
+                <h2>
+                    Your cart
+                    <span id="drawerCount">(0)</span>
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeCart"
+                aria-label="Close cart"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- Cart Items -->
+        <div
+            class="cart-items"
+            id="cartItems"
+        ></div>
+
+        <!-- Cart Footer -->
+        <div class="cart-footer">
+
+            <div class="subtotal">
+
+                <span>Subtotal</span>
+
+                <b id="cartSubtotal">₹0</b>
+
+            </div>
+
+            <p>
+                Shipping and taxes calculated at checkout.
+            </p>
+
+            <button
+                class="primary-btn checkout-btn"
+                id="checkoutBtn"
+            >
+                Proceed to checkout
+                <span>→</span>
+            </button>
+
+            <button
+                class="continue-btn"
+                id="continueShopping"
+            >
+                Continue shopping
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Product Details Modal -->
+    <div
+        class="modal hidden"
+        id="productModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+
+        <button
+            class="close-btn modal-close"
+            id="closeModal"
+            aria-label="Close product details"
+        >
+            ×
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- Logout Script -->
+    <script>
+
+        document.getElementById("welcomeUser").textContent =
+            "Welcome, " + loggedInUser.username;
+
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            function() {
+
+                localStorage.removeItem("loggedInUser");
+
+                window.location.replace("shoppinglogin.html");
+
+            }
+        );
+
+    </script>
+
+    <!-- Shopping JavaScript -->
+    <script src="shopping.js"></script>
+
+</body>
+
+</html>

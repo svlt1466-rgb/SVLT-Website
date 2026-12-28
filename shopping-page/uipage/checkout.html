@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT Electronics - Checkout</title>
+
+    <link rel="stylesheet" href="shopping.css">
+
+    <style>
+        .checkout-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .checkout-title {
+            margin-bottom: 25px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .checkout-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .checkout-form label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: 600;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea,
+        .checkout-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .checkout-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .checkout-form button {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .checkout-product {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-product img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .checkout-product-info {
+            flex: 1;
+        }
+
+        .checkout-product-info h4 {
+            margin: 0 0 5px;
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .checkout-grand-total {
+            font-size: 20px;
+            font-weight: 800;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+        .payment-option {
+            display: flex !important;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400 !important;
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .back-shopping {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        .success-message {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .success-message h1 {
+            color: #16a34a;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="top-strip">
+        Welcome to SVLT Electronics | Secure Checkout
+    </div>
+
+    <main class="checkout-container" id="checkoutPage">
+
+        <a href="shopping.html" class="back-shopping">
+            ← Continue Shopping
+        </a>
+
+        <div class="checkout-title">
+            <h1>Checkout</h1>
+            <p>Complete your delivery details to place your order.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <!-- Customer Details -->
+            <section class="checkout-card">
+
+                <h2>Delivery Information</h2>
+
+                <form id="checkoutForm" class="checkout-form">
+
+                    <label for="customerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        required
+                        placeholder="Enter your full name"
+                    >
+
+                    <label for="customerPhone">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                        placeholder="10-digit mobile number"
+                    >
+
+                    <label for="customerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        required
+                        placeholder="Enter your email"
+                    >
+
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea
+                        id="customerAddress"
+                        required
+                        placeholder="House number, street, area"
+                    ></textarea>
+
+                    <label for="customerCity">City</label>
+                    <input
+                        type="text"
+                        id="customerCity"
+                        required
+                        placeholder="Enter your city"
+                    >
+
+                    <!-- Country with autocomplete -->
+                    <label for="customerCountry">Country</label>
+
+                    <input
+                        type="text"
+                        id="customerCountry"
+                        list="countryList"
+                        required
+                        autocomplete="off"
+                        placeholder="Type country name"
+                    >
+
+                    <datalist id="countryList">
+                        <option value="India">
+                        <option value="USA">
+                        <option value="Australia">
+                    </datalist>
+
+                    <p id="countryError" class="error-message"></p>
+
+                    <label for="customerPincode">PIN / ZIP Code</label>
+                    <input
+                        type="text"
+                        id="customerPincode"
+                        required
+                        maxlength="10"
+                        pattern="[A-Za-z0-9 -]{3,10}"
+                        placeholder="Enter PIN / ZIP code"
+                    >
+
+                    <h2 style="margin-top:25px;">
+                        Payment Method
+                    </h2>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Cash on Delivery"
+                            checked
+                        >
+                        Cash on Delivery
+                    </label>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Online Payment"
+                        >
+                        Online Payment (Demo only)
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Place Order →
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Order Summary -->
+            <section class="checkout-card">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkoutProducts"></div>
+
+                <div class="checkout-total">
+                    <span>Subtotal</span>
+                    <b id="checkoutSubtotal">₹0</b>
+                </div>
+
+                <div class="checkout-total">
+                    <span>Shipping</span>
+                    <b>FREE</b>
+                </div>
+
+                <div class="checkout-total checkout-grand-total">
+                    <span>Total Amount</span>
+                    <b id="checkoutTotal">₹0</b>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Order Success -->
+    <section id="successPage" class="success-message hidden">
+
+        <h1>✓ Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with SVLT Electronics.</p>
+
+        <h3 id="orderNumber"></h3>
+
+        <p id="orderAmount"></p>
+
+        <a href="shopping.html" class="primary-btn">
+            Continue Shopping
+        </a>
+
+    </section>
+
+    <script>
+
+        // Login verification
+        const loggedInUser = JSON.parse(
+            localStorage.getItem("loggedInUser") || "null"
+        );
+
+        if (!loggedInUser || !loggedInUser.username) {
+            window.location.replace("shoppinglogin.html");
+        }
+
+        // Allowed countries
+        const countries = [
+            "India",
+            "USA",
+            "Australia"
+        ];
+
+        const countryInput =
+            document.getElementById("customerCountry");
+
+        const countryError =
+            document.getElementById("countryError");
+
+        // Country autocomplete validation
+        countryInput.addEventListener("input", function () {
+
+            const value = countryInput.value.trim().toLowerCase();
+
+            const exactMatch = countries.some(country =>
+                country.toLowerCase() === value
+            );
+
+            const prefixMatch = countries.some(country =>
+                country.toLowerCase().startsWith(value)
+            );
+
+            if (value && !exactMatch && !prefixMatch) {
+
+                countryError.textContent =
+                    "Please choose India, USA or Australia.";
+
+            } else {
+
+                countryError.textContent = "";
+
+            }
+
+        });
+
+        // Product information
+        const products = [
+            {id:101, name:"Realme Narzo 70 Pro 5G", price:18999, image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"},
+            {id:102, name:"Realme GT 6T 5G", price:29999, image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700&q=85"},
+            {id:103, name:"Redmi Note 12 Pro 5G", price:24999, image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=85"},
+            {id:104, name:"Redmi Note 13 Pro 5G", price:25999, image:"https://images.unsplash.com/photo-1598327105666-5e4a5f4a4b7d?w=700&q=85"},
+            {id:105, name:"Samsung Galaxy S24", price:59999, image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"},
+            {id:106, name:"Samsung Galaxy A55 5G", price:36999, image:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700&q=85"},
+            {id:107, name:"Apple iPhone 15 Pro", price:109900, image:"https://images.unsplash.com/photo-1696446701796-da61225697cc?w=700&q=85"},
+            {id:108, name:"Apple iPhone 15", price:69900, image:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=700&q=85"},
+            {id:109, name:"Nokia G42 5G", price:12999, image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=85"},
+            {id:110, name:"Nokia X30 5G", price:24999, image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&q=85"}
+        ];
+
+        const money = value =>
+            new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            }).format(value);
+
+        let cart = JSON.parse(
+            localStorage.getItem("svltCart") || "[]"
+        );
+
+        function getCartDetails() {
+
+            return cart.map(item => {
+
+                const product = products.find(
+                    p => p.id === Number(item.id)
+                );
+
+                if (!product) return null;
+
+                return {
+                    ...product,
+                    qty: Number(item.qty)
+                };
+
+            }).filter(item =>
+                item && Number.isInteger(item.qty) && item.qty > 0
+            );
+
+        }
+
+        function renderCheckout() {
+
+            const items = getCartDetails();
+
+            if (items.length === 0) {
+
+                alert("Your cart is empty!");
+
+                window.location.replace("shopping.html");
+
+                return;
+            }
+
+            const subtotal = items.reduce(
+                (sum, item) => sum + item.price * item.qty,
+                0
+            );
+
+            document.getElementById("checkoutProducts").innerHTML =
+                items.map(item => `
+                    <div class="checkout-product">
+
+                        <img src="${item.image}" alt="${item.name}">
+
+                        <div class="checkout-product-info">
+
+                            <h4>${item.name}</h4>
+
+                            <small>
+                                Quantity: ${item.qty}
+                            </small>
+
+                            <p>${money(item.price)}</p>
+
+                        </div>
+
+                        <b>${money(item.price * item.qty)}</b>
+
+                    </div>
+                `).join("");
+
+            document.getElementById("checkoutSubtotal").textContent =
+                money(subtotal);
+
+            document.getElementById("checkoutTotal").textContent =
+                money(subtotal);
+
+        }
+
+        // Place order
+        document.getElementById("checkoutForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const items = getCartDetails();
+
+                if (!items.length) {
+                    alert("Your cart is empty!");
+                    return;
+                }
+
+                // Validate country (case-insensitive)
+                const selectedCountry = countries.find(country =>
+                    country.toLowerCase() ===
+                    countryInput.value.trim().toLowerCase()
+                );
+
+                if (!selectedCountry) {
+
+                    countryError.textContent =
+                        "Please select India, USA or Australia.";
+
+                    countryInput.focus();
+
+                    return;
+                }
+
+                // Save the correct country spelling
+                countryInput.value = selectedCountry;
+
+                countryError.textContent = "";
+
+                const subtotal = items.reduce(
+                    (sum, item) => sum + item.price * item.qty,
+                    0
+                );
+
+                const order = {
+
+                    orderId: "SVLT" + Date.now(),
+
+                    username: loggedInUser.username,
+
+                    customerName:
+                        document.getElementById("customerName").value.trim(),
+
+                    phone:
+                        document.getElementById("customerPhone").value.trim(),
+
+                    email:
+                        document.getElementById("customerEmail").value.trim(),
+
+                    address:
+                        document.getElementById("customerAddress").value.trim(),
+
+                    city:
+                        document.getElementById("customerCity").value.trim(),
+
+                    country: selectedCountry,
+
+                    pincode:
+                        document.getElementById("customerPincode").value.trim(),
+
+                    paymentMethod:
+                        document.querySelector(
+                            'input[name="paymentMethod"]:checked'
+                        ).value,
+
+                    products: items,
+
+                    totalAmount: subtotal,
+
+                    orderDate: new Date().toISOString(),
+
+                    status: "Placed"
+
+                };
+
+                // Save order in browser
+                const orders = JSON.parse(
+                    localStorage.getItem("svltOrders") || "[]"
+                );
+
+                orders.push(order);
+
+                localStorage.setItem(
+                    "svltOrders",
+                    JSON.stringify(orders)
+                );
+
+                // Clear shopping cart
+                localStorage.removeItem("svltCart");
+
+                // Show success
+                document.getElementById("checkoutPage")
+                    .classList.add("hidden");
+
+                document.getElementById("successPage")
+                    .classList.remove("hidden");
+
+                document.getElementById("orderNumber").textContent =
+                    "Order ID: " + order.orderId;
+
+                document.getElementById("orderAmount").textContent =
+                    "Order Total: " + money(order.totalAmount);
+
+            }
+        );
+
+        renderCheckout();
+
+    </script>
+
+</body>
+</html>
