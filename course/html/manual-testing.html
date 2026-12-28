@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SVLT Manual Testing course syllabus">
+<title>Manual Testing | SVLT Online Training</title>
+
+<style>
+:root {
+    --navy: #12345a;
+    --blue: #1769aa;
+    --orange: #f28c28;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f5f8fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 15px 6%;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.brand span {
+    color: #ffad55;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #d7e6f5;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(120deg, #12345a, #1769aa);
+    color: #fff;
+    padding: 48px 6%;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #ffe0bd;
+    background: #ffffff1f;
+    border: 1px solid #ffffff40;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 15px 0 8px;
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0;
+    color: #e5eff8;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto 55px;
+    padding: 0 20px;
+}
+
+/* SUMMARY */
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.summary-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 17px;
+    min-width: 145px;
+    box-shadow: 0 3px 12px #142d4b0a;
+}
+
+.summary-item strong {
+    display: block;
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.summary-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin: 22px 0 15px;
+}
+
+h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 23px;
+}
+
+.section-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--blue);
+}
+
+.btn-light {
+    color: var(--navy);
+    background: #e8eef5;
+}
+
+/* MODULE CARD */
+
+.module-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #142d4b0d;
+}
+
+.module-header {
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fbfdff;
+    border-bottom: 1px solid var(--border);
+}
+
+.module-number {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--orange);
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.module-header h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.module-header p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TOPIC LIST */
+
+.topic-list {
+    list-style: none;
+    padding: 8px 20px 18px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.topic-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f6;
+    font-size: 14px;
+}
+
+.topic-number {
+    color: var(--blue);
+    background: #eaf3fb;
+    border-radius: 6px;
+    min-width: 27px;
+    height: 25px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 22px 15px;
+    color: #dce8f4;
+    background: var(--navy);
+    font-size: 12px;
+}
+
+.footer strong {
+    color: #fff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 13px 5%;
+    }
+
+    .hero {
+        padding: 38px 5%;
+    }
+
+    .container {
+        padding: 0 14px;
+        margin-top: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topic-list {
+        grid-template-columns: 1fr;
+        padding: 8px 16px 16px;
+    }
+
+    .module-header {
+        padding: 15px 16px;
+    }
+
+    .summary-item {
+        flex: 1 1 42%;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .topbar,
+    .hero,
+    .footer {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .container {
+        max-width: none;
+        margin: 18px 0;
+        padding: 0;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .module-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="topbar">
+    <div class="brand">
+        SVLT <span>ONLINE TRAINING</span>
+    </div>
+
+    <div class="tagline">
+        Learn • Practice • Lead
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <span class="eyebrow">
+            Course Syllabus · Module 01
+        </span>
+
+        <h1>Manual Testing</h1>
+
+        <p>
+            Build a strong foundation in software testing,
+            test documentation, test execution, and defect management.
+        </p>
+
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="summary-item">
+            <strong>01</strong>
+            <span>Course module</span>
+        </div>
+
+        <div class="summary-item">
+            <strong>18</strong>
+            <span>Topics covered</span>
+        </div>
+
+        <div class="summary-item">
+            <strong>Beginner</strong>
+            <span>Learning level</span>
+        </div>
+
+    </div>
+
+    <!-- SYLLABUS HEADING -->
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Complete Course Syllabus</h2>
+
+            <p>
+                Module 1 – Manual Testing fundamentals
+                and core testing concepts.
+            </p>
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn-primary"
+                onclick="window.print()">
+                Print Syllabus
+            </button>
+
+            <button
+                class="btn-light"
+                onclick="copySyllabus()">
+                Copy Topics
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MODULE 1 -->
+
+    <section class="module-card">
+
+        <div class="module-header">
+
+            <div class="module-number">
+                01
+            </div>
+
+            <div>
+                <h3>MODULE 1: MANUAL TESTING</h3>
+                <p>18 learning topics</p>
+            </div>
+
+        </div>
+
+        <ol class="topic-list" id="topicList"></ol>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <strong>SVLT Online Training</strong>
+
+    <br>
+
+    Learn • Practice • Lead
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const topics = [
+
+    "Introduction to Software Testing",
+
+    "SDLC – Software Development Life Cycle",
+
+    "STLC – Software Testing Life Cycle",
+
+    "Software Testing Principles",
+
+    "Verification vs Validation",
+
+    "QA vs QC",
+
+    "Testing Levels",
+
+    "Testing Types",
+
+    "Functional vs Non-Functional Testing",
+
+    "Smoke Testing & Sanity Testing",
+
+    "Regression Testing & Retesting",
+
+    "Exploratory Testing",
+
+    "Adhoc Testing",
+
+    "Defect Life Cycle",
+
+    "Bug Reporting",
+
+    "Test Scenario & Test Case Writing",
+
+    "Test Plan & Test Strategy",
+
+    "Test Execution & Test Closure"
+
+];
+
+// DISPLAY TOPICS
+
+const list = document.getElementById("topicList");
+
+topics.forEach((topic, index) => {
+
+    const li = document.createElement("li");
+
+    const number = document.createElement("span");
+
+    const text = document.createElement("span");
+
+    number.className = "topic-number";
+
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    text.textContent = topic;
+
+    li.append(number, text);
+
+    list.appendChild(li);
+
+});
+
+// COPY SYLLABUS
+
+function copySyllabus() {
+
+    const text =
+        "MODULE 1: MANUAL TESTING\n" +
+        topics.map((topic, index) =>
+            `${index + 1}. ${topic}`
+        ).join("\n");
+
+    navigator.clipboard.writeText(text)
+
+        .then(() => {
+            alert("Manual Testing syllabus copied.");
+        })
+
+        .catch(() => {
+            alert(
+                "Copy is unavailable in this browser. " +
+                "Select and copy the topics manually."
+            );
+        });
+
+}
+
+</script>
+
+</body>
+</html>

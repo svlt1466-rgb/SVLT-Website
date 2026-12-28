@@ -8,6 +8,30 @@
     <title>SVLT - Software Testing Training</title>
 
     <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Clickable course cards */
+        a.course-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        a.course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        a.course-card h3 {
+            color: #142b4a;
+        }
+
+        .dropdown-menu a {
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -24,7 +48,9 @@
 
             <ul class="nav-links" id="navLinks">
 
-                <li><a href="index.html" class="active">Home</a></li>
+                <li>
+                    <a href="index.html" class="active">Home</a>
+                </li>
 
                 <li class="dropdown">
                     <a href="#courses" id="coursesToggle">
@@ -32,11 +58,43 @@
                     </a>
 
                     <ul class="dropdown-menu" id="coursesMenu">
-                        <li><a href="#courses">Selenium with Java</a></li>
-                        <li><a href="#courses">Selenium with Python</a></li>
-                        <li><a href="#courses">Playwright with JavaScript</a></li>
-                        <li><a href="#courses">Playwright with Java</a></li>
-                        <li><a href="#courses">Manual Testing</a></li>
+
+                        <li>
+                            <a href="selenium-java.html">
+                                Selenium with Java
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="selenium-python.html">
+                                Selenium with Python
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="playwright-js.html">
+                                Playwright with JavaScript
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="playwright-java.html">
+                                Playwright with Java
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="playwright-python.html">
+                                Playwright with Python
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="manual-testing.html">
+                                Manual Testing
+                            </a>
+                        </li>
+
                     </ul>
                 </li>
 
@@ -135,9 +193,7 @@
 
             <div class="student-content">
 
-                <span class="student-label blue-label">
-                    
-                </span>
+                <span class="student-label blue-label"></span>
 
                 <h2>Student Feedback Form</h2>
 
@@ -148,48 +204,50 @@
     </section>
 
 
-    <!-- Courses Section -->
+    <!-- Training Courses Section -->
     <section class="courses-section" id="courses">
 
         <h2>Our Training Courses</h2>
 
         <div class="course-container">
 
-            <div class="course-card">
+            <a href="../course/html/selenium-java.html" class="course-card">
                 <span>🟢</span>
                 <h3>Selenium with Java</h3>
-            </div>
+            </a>
 
-            <div class="course-card">
+            <a href="../course/html/selenium-python.html" class="course-card">
                 <span>🐍</span>
                 <h3>Selenium with Python</h3>
-            </div>
+            </a>
 
-            <div class="course-card">
+            <a href="../course/html/playwright-syllabus.html" class="course-card">
                 <span>🎭</span>
                 <h3>Playwright with JavaScript / TypeScript</h3>
-            </div>
+            </a>
 
-            <div class="course-card">
+            <a href="playwright-java.html" class="course-card">
                 <span>🎭</span>
                 <h3>Playwright with Java</h3>
-            </div>
+            </a>
 
-            <div class="course-card">
+            <a href="playwright-python.html" class="course-card">
                 <span>🎭</span>
                 <h3>Playwright with Python</h3>
-            </div>
+            </a>
 
-            <div class="course-card">
+            <a href="../course/html/manual-testing.html" class="course-card">
                 <span>📋</span>
                 <h3>Manual Testing</h3>
-            </div>
+            </a>
 
         </div>
 
     </section>
 
-    <section class="courses-section" id="courses">
+
+    <!-- QA Practice Section -->
+    <section class="courses-section" id="qa-practice">
 
         <h2>QA Practice Pages</h2>
 
@@ -197,28 +255,34 @@
 
             <div class="course-card">
                 <a href="../html/loginpage.html" class="practice-btn">
-                        Loginpage Practice
+                    Loginpage Practice
                 </a>
             </div>
 
             <div class="course-card">
                 <a href="../html/locator.html" class="practice-btn">
-                        Locator Practice
+                    Locator Practice
                 </a>
             </div>
 
             <div class="course-card">
-                <a href="../event-page/uipage/event.html" class="practice-btn">
+                <a href="../event-page/uipage/event.html"
+                   class="practice-btn">
                     Event Website
                 </a>
             </div>
+
             <div class="course-card">
-                <a href="../shopping-page/uipage/shoppinglogin.html" class="practice-btn">
+                <a href="../shopping-page/uipage/shoppinglogin.html"
+                   class="practice-btn">
                     Shopping Website
                 </a>
             </div>
+
         </div>
+
     </section>
+
 
     <!-- About Section -->
     <section class="about-section" id="about">
@@ -275,6 +339,7 @@
     </footer>
 
 
+    <!-- JavaScript -->
     <script src="../javascript/script.js"></script>
 
 </body>

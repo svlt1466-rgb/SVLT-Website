@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SVLT | Playwright Course Syllabus</title>
+
+<style>
+:root {
+    --navy: #12345a;
+    --blue: #1769aa;
+    --orange: #f28c28;
+    --ink: #243247;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f5f8fc;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+}
+
+header {
+    color: white;
+    background: linear-gradient(120deg, #102f53, #1769aa);
+    padding: 42px 20px;
+    text-align: center;
+}
+
+header .brand {
+    color: #ffd29b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(27px, 5vw, 42px);
+}
+
+header p {
+    margin: 0 auto;
+    max-width: 720px;
+    color: #e6f0fb;
+}
+
+.container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 28px auto 60px;
+}
+
+.intro {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(15, 40, 70, .04);
+}
+
+.intro h2 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.intro p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tab {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: var(--navy);
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: white;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.course-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+.course-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.level {
+    background: #fff2e5;
+    color: #a34c00;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+details.module {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 40, 70, .035);
+}
+
+details.module[open] {
+    border-color: #b8d4ef;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    margin-left: auto;
+    color: var(--orange);
+    font-size: 22px;
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+.module-number {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: white;
+    background: var(--blue);
+    font-size: 13px;
+}
+
+.topics {
+    margin: 0;
+    padding: 0 20px 18px 64px;
+    color: #475569;
+}
+
+.topics li {
+    padding: 4px 0;
+}
+
+.course-panel {
+    display: none;
+}
+
+.course-panel.active {
+    display: block;
+}
+
+.bottom-note {
+    margin-top: 24px;
+    background: #eef5fc;
+    border-left: 4px solid var(--orange);
+    padding: 16px 18px;
+    border-radius: 8px;
+    color: #334155;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 34px 16px;
+    }
+
+    .container {
+        width: min(100% - 22px, 1120px);
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header {
+        background: #12345a !important;
+        print-color-adjust: exact;
+    }
+
+    .tabs {
+        display: none;
+    }
+
+    .course-panel {
+        display: block !important;
+        page-break-before: always;
+    }
+
+    details.module {
+        break-inside: avoid;
+    }
+
+    details.module > * {
+        display: block;
+    }
+
+    summary::after {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">SVLT Online Training</div>
+
+    <h1>Playwright Automation Training</h1>
+
+    <p>
+        Complete course syllabus from programming fundamentals
+        to framework development, API testing, CI/CD and real-time projects.
+    </p>
+
+</header>
+
+<main class="container">
+
+    <section class="intro">
+
+        <h2>Choose Your Course</h2>
+
+        <p>
+            Select JavaScript or TypeScript to view the complete
+            12-module syllabus. Select any module to expand its topics.
+        </p>
+
+    </section>
+
+    <nav class="tabs">
+
+        <button class="tab active"
+                type="button"
+                data-target="javascript">
+
+            Playwright with JavaScript
+
+        </button>
+
+        <button class="tab"
+                type="button"
+                data-target="typescript">
+
+            Playwright with TypeScript
+
+        </button>
+
+    </nav>
+
+    <!-- JAVASCRIPT COURSE -->
+
+    <section id="javascript" class="course-panel active">
+
+        <div class="course-heading">
+
+            <h2>Playwright with JavaScript</h2>
+
+            <span class="level">
+                Beginner to Advanced · 12 Modules
+            </span>
+
+        </div>
+
+        <div class="modules" id="js-modules"></div>
+
+    </section>
+
+    <!-- TYPESCRIPT COURSE -->
+
+    <section id="typescript" class="course-panel">
+
+        <div class="course-heading">
+
+            <h2>Playwright with TypeScript</h2>
+
+            <span class="level">
+                Beginner to Advanced · 12 Modules
+            </span>
+
+        </div>
+
+        <div class="modules" id="ts-modules"></div>
+
+    </section>
+
+    <div class="bottom-note">
+
+        <strong>Course includes:</strong>
+
+        Practical sessions, hands-on assignments,
+        framework development, API testing, real-time projects,
+        Git/GitHub, Jenkins, interview preparation,
+        resume guidance and mock interviews.
+
+    </div>
+
+</main>
+
+<footer>
+
+    © SVLT Online Training · Learn • Practice • Lead
+
+</footer>
+
+<script>
+
+// ==========================================
+// JAVASCRIPT SYLLABUS
+// ==========================================
+
+const javascriptSyllabus = [
+
+[
+"JavaScript Fundamentals",
+[
+"Introduction to JavaScript",
+"Variables – var, let, const",
+"Data Types",
+"Operators",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Arrow Functions",
+"Arrays and Array Methods",
+"String Methods",
+"OOPS",
+"Async and Await"]
+],
+
+[
+"Playwright Introduction",
+[
+"Introduction to Playwright",
+"What is Playwright?",
+"Playwright vs Selenium",
+"Playwright Features",
+"Supported Browsers",
+"Playwright Architecture",
+"Installation of Node.js",
+"Installation of VS Code",
+"Creating Playwright Project"]
+],
+
+[
+"Playwright Locators",
+[
+"Page Locator",
+"getByRole()",
+"getByText()",
+"getByLabel()",
+"getByPlaceholder()",
+"getByAltText()",
+"getByTitle()",
+"getByTestId()",
+"CSS Selectors"
+]
+],
+
+[
+"Browser and Page Handling",
+[
+"Browser",
+"Browser Context",
+"Page",
+"Launching Browsers",
+"Creating Browser Context",
+"Opening Multiple Pages",
+"Navigation Methods",
+"Headless and Headed Mode",
+"Browser Configuration"
+]
+],
+
+[
+"Web Element Handling",
+[
+"Text Boxes",
+"Buttons",
+"Checkboxes",
+"Radio Buttons",
+"Dropdowns",
+"Auto Suggest Dropdowns",
+"Web Tables",
+"Links",
+"Upload Files",
+"Alerts and Dialogs",
+"Frames and Iframes",
+"Screenshots"
+]
+],
+
+[
+"Assertions and Waits",
+[
+"Introduction to Assertions",
+"expect()",
+"toBeVisible()",
+"toBeEnabled()",
+"toBeDisabled()",
+"toHaveText()",
+"toHaveURL()",
+"toHaveTitle()",
+"waitFor()"
+]
+],
+
+
+[
+"Framework Development",
+[
+"Introduction to Framework",
+"Page Object Model (POM)",
+"Creating Page Classes",
+"Reusable Functions",
+"Fixtures",
+"Custom Fixtures",
+"Environment Variables",
+"Configuration Management",
+"JSON Test Data",
+"Utility Classes",
+"Framework Folder Structure",
+"BDD Cucumber"
+]
+],
+
+[
+"API Testing with Playwright",
+[
+"Introduction to API Testing",
+"HTTP Methods",
+"GET Request",
+"POST Request",
+"PUT Request",
+"DELETE Request",
+"APIRequestContext",
+"Request Headers",
+"Authentication",
+"API Assertions",
+"UI and API Integration"
+]
+],
+
+[
+"Advanced Playwright",
+[
+"Authentication and Storage State",
+"Session Management",
+"Network Interception",
+"Geolocation",
+"Multi-Tab Handling",
+"Shadow DOM",
+"Visual Testing",
+"Trace Viewer",
+"Debugging",
+"Codegen"
+]
+],
+
+[
+"Playwright Agents and MCP",
+[
+"Playwright Agents and MCP"]
+],
+
+[
+"CI/CD",
+[
+"Jenkins Introduction",
+"Jenkins Configuration",
+"Playwright Jenkins Integration",
+"CI/CD Pipeline"]
+],
+
+[
+"Real-Time Projects and Interview Preparation",
+[
+"E-commerce Automation",
+"Login Automation",
+"End-to-End Web Application Testing",
+"Resume Preparation",
+"Interview Questions",
+"Mock Interviews"
+]
+]
+
+];
+
+
+// ==========================================
+// TYPESCRIPT SYLLABUS
+// ==========================================
+
+const typescriptSyllabus = [
+
+[
+"TypeScript Fundamentals",
+[
+"Introduction to TypeScript",
+"JavaScript vs TypeScript",
+"TypeScript Installation",
+"Variables and Data Types",
+"Type Inference",
+"Functions and Return Types",
+"Arrow Functions",
+"Arrays and Tuples",
+"Objects and Interfaces",
+"Classes and Objects",
+"Access Modifiers",
+"Inheritance",
+"Method Overriding",
+"Generics",
+"Async and Await"
+]
+],
+
+[
+"Playwright Introduction",
+[
+"Introduction to Playwright",
+"Playwright Features",
+"Playwright vs Selenium",
+"Node.js Installation",
+"TypeScript Installation",
+"VS Code Setup",
+"Playwright Installation",
+"Creating TypeScript Project",
+"Project Structure",
+"First Playwright Test",
+"Running Tests"
+]
+],
+
+[
+"Playwright Locators",
+[
+"Page Locator",
+"getByRole()",
+"getByText()",
+"getByLabel()",
+"getByPlaceholder()",
+"getByAltText()",
+"getByTitle()",
+"getByTestId()",
+"CSS Selectors"
+]
+],
+
+[
+"Browser and Page Handling",
+[
+"Browser Management",
+"Browser Context",
+"Page Object",
+"Browser Launch",
+"Multiple Browser Contexts",
+"Multiple Pages",
+"Navigation Methods",
+"Headless and Headed Mode",
+"Browser Configuration"
+]
+],
+
+[
+"Web Element Handling",
+[
+"Text Boxes",
+"Buttons",
+"Checkboxes",
+"Radio Buttons",
+"Dropdowns",
+"Auto Suggest Dropdowns",
+"Web Tables",
+"Links",
+"File Upload",
+"File Download",
+"Alerts and Dialogs",
+"Frames and Iframes",
+"Screenshots"
+]
+],
+
+[
+"Assertions and Waits",
+[
+"Playwright Assertions",
+"expect()",
+"toBeVisible()",
+"toHaveText()",
+"toHaveValue()",
+"toBeEnabled()",
+"toBeDisabled()",
+"toHaveURL()",
+"toHaveTitle()",
+"waitFor()"
+]
+],
+
+[
+"Framework Development",
+[
+"Introduction to Framework",
+"Page Object Model (POM)",
+"Creating Page Classes",
+"Reusable Functions",
+"Fixtures",
+"Custom Fixtures",
+"Environment Variables",
+"Configuration Management",
+"JSON Test Data",
+"Utility Classes",
+"Framework Folder Structure",
+"BDD Cucumber"
+]
+],
+
+[
+"API Testing with Playwright",
+[
+"Introduction to API Testing",
+"HTTP Methods",
+"GET Request",
+"POST Request",
+"PUT Request",
+"DELETE Request",
+"APIRequestContext",
+"Request Headers",
+"Authentication",
+"API Assertions",
+"UI and API Integration"
+]
+],
+
+[
+"Advanced Playwright",
+[
+"Session Management",
+"Network Interception",
+"Multi-Tab Handling",
+"Shadow DOM",
+"Visual Testing",
+"Trace Viewer",
+"Debugging",
+"Codegen",
+"Advanced Fixtures"
+]
+],
+
+[
+"Playwright Agents and MCP",
+[
+"Playwright Agents and MCP"]
+],
+
+[
+"CI/CD",
+[
+"Jenkins Introduction",
+"Jenkins Configuration",
+"Playwright Jenkins Integration",
+"CI/CD Pipeline"]
+],
+
+[
+"Real-Time Projects and Interview Preparation",
+[
+"E-commerce Automation",
+"Login Automation",
+"End-to-End Web Application Testing",
+"Resume Preparation",
+"Interview Questions",
+"Mock Interviews"
+]
+]
+
+
+];
+
+
+// ==========================================
+// DISPLAY MODULES
+// ==========================================
+
+function renderModules(targetId, syllabus) {
+
+    const container = document.getElementById(targetId);
+
+    syllabus.forEach(([title, topics], index) => {
+
+        const details = document.createElement("details");
+
+        details.className = "module";
+
+        if (index === 0) {
+            details.open = true;
+        }
+
+        const summary = document.createElement("summary");
+
+        const number = document.createElement("span");
+
+        number.className = "module-number";
+
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const heading = document.createElement("span");
+
+        heading.textContent =
+            `Module ${index + 1}: ${title}`;
+
+        summary.append(number, heading);
+
+        const list = document.createElement("ol");
+
+        list.className = "topics";
+
+        topics.forEach(topic => {
+
+            const item = document.createElement("li");
+
+            item.textContent = topic;
+
+            list.appendChild(item);
+
+        });
+
+        details.append(summary, list);
+
+        container.appendChild(details);
+
+    });
+
+}
+
+
+// ==========================================
+// LOAD BOTH COURSES
+// ==========================================
+
+renderModules("js-modules", javascriptSyllabus);
+
+renderModules("ts-modules", typescriptSyllabus);
+
+
+// ==========================================
+// COURSE TAB SWITCHING
+// ==========================================
+
+document.querySelectorAll(".tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".tab")
+            .forEach(tab => tab.classList.remove("active"));
+
+        document.querySelectorAll(".course-panel")
+            .forEach(panel => panel.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById(button.dataset.target)
+            .classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

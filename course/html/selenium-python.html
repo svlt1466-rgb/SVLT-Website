@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SVLT | Selenium with Python & Pytest</title>
+
+<style>
+:root {
+    --navy: #12345a;
+    --blue: #1769aa;
+    --orange: #f28c28;
+    --ink: #243247;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f5f8fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+}
+
+header {
+    color: white;
+    background: linear-gradient(120deg, #102f53, #1769aa);
+    padding: 42px 20px;
+    text-align: center;
+}
+
+.brand {
+    color: #ffd29b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(27px, 5vw, 42px);
+}
+
+header p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #e6f0fb;
+}
+
+.container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 28px auto 60px;
+}
+
+.intro {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(15, 40, 70, .04);
+}
+
+.intro h2 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.intro p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.course-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+.course-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.level {
+    background: #fff2e5;
+    color: #a34c00;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.toolbar button {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #eef5fc;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+details.module {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 40, 70, .035);
+}
+
+details.module[open] {
+    border-color: #b8d4ef;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:after {
+    content: "+";
+    margin-left: auto;
+    color: var(--orange);
+    font-size: 22px;
+}
+
+details[open] summary:after {
+    content: "−";
+}
+
+.module-number {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: white;
+    background: var(--blue);
+    font-size: 13px;
+}
+
+.topics {
+    margin: 0;
+    padding: 0 20px 18px 64px;
+    color: #475569;
+}
+
+.topics li {
+    padding: 4px 0;
+}
+
+.bottom-note {
+    margin-top: 24px;
+    background: #eef5fc;
+    border-left: 4px solid var(--orange);
+    padding: 16px 18px;
+    border-radius: 8px;
+    color: #334155;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:720px) {
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 34px 16px;
+    }
+
+    .container {
+        width: calc(100% - 22px);
+    }
+
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    header {
+        background: #12345a !important;
+        print-color-adjust: exact;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .modules {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    details.module {
+        break-inside: avoid;
+    }
+
+    details.module > * {
+        display: block;
+    }
+
+    summary:after {
+        display: none;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        SVLT Online Training
+    </div>
+
+    <h1>
+        Selenium with Python & Pytest
+    </h1>
+
+    <p>
+        Complete beginner-to-advanced automation testing
+        syllabus covering Python, Selenium WebDriver,
+        Pytest, framework development, API testing and CI/CD.
+    </p>
+
+</header>
+
+<main class="container">
+
+    <section class="intro">
+
+        <h2>Complete Course Syllabus</h2>
+
+        <p>
+            Explore all 12 modules. Select a module to expand
+            its topics. Use the controls to expand or collapse
+            all modules, or print the syllabus.
+        </p>
+
+    </section>
+
+    <div class="course-heading">
+
+        <h2>Course Modules</h2>
+
+        <span class="level">
+            Beginner to Advanced · 12 Modules
+        </span>
+
+    </div>
+
+    <div class="toolbar">
+
+        <button type="button" id="expandAll">
+            Expand All Modules
+        </button>
+
+        <button type="button" id="collapseAll">
+            Collapse All Modules
+        </button>
+
+        <button type="button" id="printPage">
+            Print Syllabus
+        </button>
+
+    </div>
+
+    <section class="modules" id="modules"></section>
+
+    <div class="bottom-note">
+
+        <strong>Course includes:</strong>
+
+        Practical sessions, hands-on assignments,
+        Selenium automation scripts, Pytest framework
+        development, API testing, real-time projects,
+        Git/GitHub, Jenkins, reporting, interview
+        preparation, resume guidance and mock interviews.
+
+    </div>
+
+</main>
+
+<footer>
+
+    © SVLT Online Training · Learn • Practice • Lead
+
+</footer>
+
+
+<script>
+
+// ==========================================
+// SELENIUM WITH PYTHON AND PYTEST SYLLABUS
+// ==========================================
+
+const syllabus = [
+
+[
+"Python Fundamentals",
+[
+"Introduction to Python",
+"Python Installation",
+"Python IDE – VS Code / PyCharm",
+"Python Variables",
+"Data Types",
+"Operators",
+"Conditional Statements",
+"Loops – for and while",
+"Break, Continue and Pass",
+"Functions",
+"Lists and List Methods",
+"Tuples",
+"Sets",
+"Dictionaries",
+"String Methods",
+"List Comprehension",
+"Exception Handling",
+"File Handling",
+"Modules and Packages",
+"Object-Oriented Programming",
+"Classes and Objects",
+"Constructors",
+"Inheritance",
+"Polymorphism",
+"Abstraction"
+]
+],
+
+[
+"Selenium Introduction",
+[
+"Introduction to Selenium",
+"What is Selenium WebDriver?",
+"Selenium Architecture",
+"Selenium Components",
+"Selenium Installation",
+"Python Selenium Library Installation",
+"WebDriver Manager",
+"Browser Drivers",
+"Supported Browsers",
+"First Selenium Automation Script",
+"Opening and Closing Browser",
+"Understanding Selenium WebDriver Commands"
+]
+],
+
+[
+"Selenium Locators",
+[
+"Introduction to Locators",
+"ID Locator",
+"Name Locator",
+"Class Name Locator",
+"Tag Name Locator",
+"Link Text",
+"Partial Link Text",
+"CSS Selector",
+"XPath",
+"Absolute XPath",
+"Relative XPath",
+"XPath Axes",
+"Dynamic XPath",
+"XPath Functions",
+"CSS Attribute Selectors",
+"CSS Combinators",
+"find_element()",
+"find_elements()"
+]
+],
+
+[
+"Web Element Handling",
+[
+"Text Boxes",
+"Buttons",
+"Radio Buttons",
+"Checkboxes",
+"Dropdowns",
+"Multi-Select Dropdowns",
+"Auto Suggest Dropdowns",
+"Web Tables",
+"Links",
+"Images",
+"File Upload",
+"Alerts",
+"Frames and Iframes",
+"Nested Frames",
+"Mouse Actions",
+"Keyboard Actions",
+"Screenshots",
+"JavaScript Executor"
+]
+],
+
+[
+"Browser Handling and Synchronization",
+[
+"Browser Navigation",
+"get()",
+"getTitle()",
+"getCurrentUrl()",
+"Browser Back and Forward",
+"Refresh",
+"Browser Windows",
+"Window Handles",
+"Switching Windows",
+"Multiple Tabs",
+"Implicit Wait",
+"Explicit Wait",
+"Fluent Wait"]
+],
+
+[
+"Pytest Fundamentals",
+[
+"Introduction to Pytest",
+"Pytest Installation",
+"Pytest Architecture",
+"Creating First Pytest Script",
+"Test File Naming Conventions",
+"Test Function Naming",
+"Running Pytest Tests",
+"Pytest Assertions",
+"Test Discovery",
+"Test Execution",
+"Verbose Mode",
+"Quiet Mode",
+"Stop on First Failure",
+"Selecting Specific Tests",
+"Pytest Markers",
+"Skip Tests",
+"Skipif",
+"Xfail",
+"Parameterization",
+"conftest.py"
+]
+],
+
+[
+"Pytest Fixtures and Hooks",
+[
+"Introduction to Fixtures",
+"Fixture Declaration",
+"Fixture Scope",
+"Function Scope",
+"Class Scope",
+"Module Scope",
+"Session Scope",
+"Autouse Fixtures",
+"Fixture Dependencies",
+"Yield Fixtures",
+"Browser Setup and Teardown",
+"WebDriver Fixtures",
+"Custom Fixtures",
+"Pytest Hooks",
+"Before and After Test Execution",
+"Setup and Teardown Management"
+]
+],
+
+[
+"Selenium with Pytest Framework Development",
+[
+"Introduction to Automation Framework",
+"Framework Architecture",
+"Project Folder Structure",
+"Page Object Model (POM)",
+"Creating Page Classes",
+"Base Page Class",
+"Base Test Class",
+"Reusable Methods",
+"Driver Factory",
+"Browser Configuration",
+"Test Data Management",
+"JSON Test Data",
+"Excel Test Data",
+"CSV Test Data",
+"Configuration Files",
+"Environment Variables",
+"Logging",
+"Exception Handling",
+"Screenshot on Failure",
+"Custom Utilities",
+"Data-Driven Testing",
+"Cross-Browser Testing"
+]
+],
+
+[
+"Advanced Pytest",
+[
+"Advanced Fixtures",
+"Fixture Parameterization",
+"Indirect Parameterization",
+"Custom Markers",
+"Marker Registration",
+"Test Grouping",
+"Parallel Execution",
+"pytest-xdist",
+"Rerun Failed Tests",
+"pytest-rerunfailures",
+"Dependency Management",
+"pytest-dependency",
+"Test Reports",
+"Allure Reporting",
+"HTML Reports",
+"Command Line Options"
+]
+],
+
+[
+"Git, GitHub and CI/CD",
+[
+"Introduction to Git",
+"Git Installation",
+"Git Configuration",
+"Git Commands",
+"Git Init",
+"Git Add",
+"Git Commit",
+"Git Push",
+"Git Pull",
+"Branching",
+"GitHub Repository",
+"Jenkins Introduction",
+"Jenkins Installation",
+"Jenkins Configuration",
+"Selenium Framework Integration",
+"Running Tests Through Jenkins",
+"CI/CD Pipeline"
+]
+],
+
+[
+"Real-Time Projects and Interview Preparation",
+[
+"Login Automation Project",
+"Registration Automation Project",
+"E-commerce Application Testing",
+"Search and Filter Automation",
+"Shopping Cart Automation",
+"End-to-End Web Application Testing",
+"Mock Interviews"
+]
+]
+
+];
+
+
+// ==========================================
+// DISPLAY MODULES
+// ==========================================
+
+const container = document.getElementById("modules");
+
+syllabus.forEach(([title, topics], index) => {
+
+    const module = document.createElement("details");
+
+    module.className = "module";
+
+    if (index === 0) {
+        module.open = true;
+    }
+
+    const summary = document.createElement("summary");
+
+    const number = document.createElement("span");
+
+    number.className = "module-number";
+
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const heading = document.createElement("span");
+
+    heading.textContent =
+        `Module ${index + 1}: ${title}`;
+
+    summary.append(number, heading);
+
+    const list = document.createElement("ol");
+
+    list.className = "topics";
+
+    topics.forEach(topic => {
+
+        const item = document.createElement("li");
+
+        item.textContent = topic;
+
+        list.appendChild(item);
+
+    });
+
+    module.append(summary, list);
+
+    container.appendChild(module);
+
+});
+
+
+// ==========================================
+// EXPAND ALL MODULES
+// ==========================================
+
+document.getElementById("expandAll")
+.addEventListener("click", () => {
+
+    document.querySelectorAll(".module")
+    .forEach(module => {
+
+        module.open = true;
+
+    });
+
+});
+
+
+// ==========================================
+// COLLAPSE ALL MODULES
+// ==========================================
+
+document.getElementById("collapseAll")
+.addEventListener("click", () => {
+
+    document.querySelectorAll(".module")
+    .forEach(module => {
+
+        module.open = false;
+
+    });
+
+});
+
+
+// ==========================================
+// PRINT SYLLABUS
+// ==========================================
+
+document.getElementById("printPage")
+.addEventListener("click", () => {
+
+    document.querySelectorAll(".module")
+    .forEach(module => {
+
+        module.open = true;
+
+    });
+
+    window.print();
+
+});
+
+</script>
+
+</body>
+</html>

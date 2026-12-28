@@ -32,7 +32,7 @@
         <input type="password" id="password" placeholder="Enter password">
 
         <label for="comments">Comments</label>
-        <textarea id="comments" placeholder="Enter comments"></textarea>
+        <textarea id="comments" class="text-area" placeholder="Enter comments"></textarea>
     </section>
 
     <!-- 2. Radio Button Practice -->
@@ -40,19 +40,28 @@
         <h2>2. Radio Button Practice</h2>
 
         <p>Select your role:</p>
-        <label id="admin" class="radio button selection">Admin</label>
+        <div>
+            <label id="admin" class="radio button selection">Admin</label>
             <input type="radio" name="role" id="admin" value="Admin">
-
-        <label id="user" class="radio button selection">User</label>
+        </div>
+        
+        <div>
+            <label id="user" class="radio button selection">User</label>
             <input type="radio" name="role" id="user" value="User">
+        </div>
 
         <p>Select your experience:</p>
-        <label id="fresher" class="radio button">Fresher</label>
-            <input type="radio" name="experience" value="Fresher">
+        <div>
+            <div>
+                <label id="fresher" class="radio button">Fresher</label>
+                <input type="radio" name="experience" value="Fresher">
+            </div>
 
-        <label id="experienced" class="radio button">Experienced</label>
-            <input type="radio" name="experience" value="Experienced">
-            
+            <div>
+                <label id="experienced" class="radio button">Experienced</label>
+                <input type="radio" name="experience" value="Experienced">
+            </div>
+        </div>
     </section>
 
     <!-- 3. Checkbox Practice -->
@@ -186,8 +195,6 @@
 
         <button type="button" onclick="confirmAction()">Confirm</button>
 
-        <button type="button" onclick="promptAction()">Prompt</button>
-
         <p id="alertMessage" aria-live="polite"></p>
     </section>
 
@@ -265,6 +272,33 @@
         <p id="dropdownMessage" aria-live="polite"></p>
     </section>
 
+    <section>
+    <h2>13. Mouse Hover Practice</h2>
+
+    <p>Move your mouse over the menu options:</p>
+
+    <div class="hover-menu-container">
+
+        <div id="coursesMenu" class="hover-menu">
+            Courses
+        </div>
+
+        <div id="coursesSubmenu" class="hover-submenu">
+
+            <a href="#" id="manualMenu">Manual Testing</a>
+
+            <a href="#" id="seleniumMenu">Selenium Java</a>
+
+            <a href="#" id="playwrightMenu">Playwright</a>
+
+            <a href="#" id="pythonMenu">Python</a>
+
+        </div>
+    </div>
+
+    <p id="hoverMessage" aria-live="polite"></p>
+
+    </section>
 
 </main>
 

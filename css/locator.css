@@ -188,3 +188,68 @@ footer {
         font-size: 12px;
     }
 }
+
+
+/* Mouse Hover Practice */
+
+.hover-menu-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.hover-menu {
+    background-color: #2457a7;
+    color: white;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 150px;
+}
+
+.hover-submenu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.hover-menu-container:hover .hover-submenu {
+    display: block;
+}
+
+.hover-submenu a,
+.nested-submenu a {
+    display: block;
+    padding: 12px;
+    color: #333;
+    text-decoration: none;
+}
+
+.hover-submenu a:hover,
+.nested-submenu a:hover {
+    background-color: #e5efff;
+    color: #2457a7;
+}
+
+.nested-menu-container {
+    position: relative;
+}
+
+.nested-submenu {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: 180px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.nested-menu-container:hover .nested-submenu {
+    display: block;
+}
+
+

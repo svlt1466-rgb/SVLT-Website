@@ -67,16 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
             : "You selected Cancel.";
     };
 
-    window.promptAction = function () {
-        const result = prompt(
-            "Please enter your name:"
-        );
-
-        get("alertMessage").textContent =
-            result === null
-                ? "You cancelled the prompt."
-                : "Hello, " + (result.trim() || "Learner") + "!";
-    };
+    
 
 
     // =====================================

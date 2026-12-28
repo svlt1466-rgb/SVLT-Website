@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selenium with Java | SVLT Learning Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263449;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #142b4a;
+        }
+
+        .back-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #10294b, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #e5efff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Cards */
+
+        .section-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .nav-card {
+            background: white;
+            padding: 22px 12px;
+            text-align: center;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #142b4a;
+            font-weight: bold;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px #00000015;
+        }
+
+        .nav-card span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        /* Content Sections */
+
+        .content-section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            scroll-margin-top: 85px;
+        }
+
+        .content-section h2 {
+            color: #142b4a;
+            margin-bottom: 8px;
+            font-size: 25px;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* Syllabus */
+
+        .module {
+            border: 1px solid #ddd;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .module summary {
+            background: #f1f5f9;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #142b4a;
+        }
+
+        .module-content {
+            padding: 15px 30px;
+        }
+
+        .module-content li {
+            margin-bottom: 7px;
+        }
+
+        /* Interview Questions */
+
+        .question {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .question summary {
+            padding: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #f8fafc;
+            color: #142b4a;
+        }
+
+        .answer {
+            padding: 15px;
+            background: white;
+        }
+
+        /* Java Programs */
+
+        .program {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .program-header {
+            background: #f1f5f9;
+            padding: 13px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-header h3 {
+            color: #142b4a;
+            font-size: 17px;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 20px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .output {
+            padding: 13px 17px;
+            background: #f0fdf4;
+            border-top: 1px solid #bbf7d0;
+        }
+
+        .output strong {
+            color: #166534;
+        }
+
+        footer {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        @media(max-width: 768px) {
+
+            .section-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .content-section {
+                padding: 18px;
+            }
+        }
+
+        @media(max-width: 420px) {
+
+            header {
+                padding: 12px 15px;
+            }
+
+            .nav-card {
+                font-size: 13px;
+            }
+
+            .program-header h3 {
+                font-size: 14px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">SVLT</div>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <h1>Selenium with Java</h1>
+
+        <p>
+            Learn Java | Selenium Automation | Interview Preparation
+        </p>
+
+        <p style="margin-top:10px;">
+            Free Learning Resources - No Login Required
+        </p>
+
+    </section>
+
+
+    <main class="container">
+
+
+        <!-- Navigation Cards -->
+
+        <div class="section-nav">
+
+            <a href="#syllabus" class="nav-card">
+                <span>📘</span>
+                Complete Course Syllabus
+            </a>
+
+            <a href="#java-interview" class="nav-card">
+                <span>☕</span>
+                Java Interview Questions
+            </a>
+
+            <a href="#selenium-interview" class="nav-card">
+                <span>🧪</span>
+                Selenium Interview Questions
+            </a>
+
+            <a href="#java-programs" class="nav-card">
+                <span>💻</span>
+                Java Programs
+            </a>
+
+        </div>
+
+
+        <!-- 1. COMPLETE COURSE SYLLABUS -->
+
+        <section class="content-section" id="syllabus">
+
+            <h2>📘 Complete Course Syllabus</h2>
+
+            <p class="section-description">
+                Complete Selenium with Java learning roadmap.
+                Click each module to view topics.
+            </p>
+
+
+            <details class="module" open>
+
+                <summary>Module 1: Introduction to Software Testing</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Introduction to Software Testing</li>
+                        <li>Manual Testing</li>
+                        <li>Automation Testing</li>
+                        <li>Advantages of Automation Testing</li>
+                    </ul>
+
+                </div>
+
+            </details>
+
+
+            <details class="module">
+
+                <summary>Module 2: Core Java Fundamentals</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Introduction to Java</li>
+                        <li>Variables and Data Types</li>
+                        <li>Operators</li>
+                        <li>Conditional Statements</li>
+                        <li>Loops</li>
+                        <li>Arrays</li>
+                        <li>Strings</li>
+                        <li>Classes and Objects</li>
+                        <li>Methods and Constructors</li>
+                        <li>Method Overloading</li>
+                        <li>Method Overriding</li>
+                        <li>Inheritance</li>
+                        <li>Polymorphism</li>
+                        <li>Abstraction</li>
+                        <li>Interfaces</li>
+                        <li>Access Modifiers</li>
+                        <li>Super and Final Keywords</li>
+                        <li>this Keyword</li>
+                        <li>Exception Handling</li>
+                        <li>Collections Framework</li>
+                    </ul>
+
+                </div>
+
+            </details>
+
+
+            <details class="module">
+
+                <summary>Module 3: Selenium WebDriver</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Selenium Architecture</li>
+                        <li>Selenium WebDriver Introduction</li>
+                        <li>Browser Launching</li>
+                        <li>WebDriver Methods</li>
+                        <li>Locators</li>
+                        <li>ID, Name and Class Name</li>
+                        <li>CSS Selector</li>
+                        <li>XPath</li>
+                        <li>findElement() and findElements()</li>
+                        <li>WebElement Methods</li>
+                        <li>Dropdown Handling</li>
+                        <li>Checkbox and Radio Button Handling</li>
+                        <li>Alerts Handling</li>
+                        <li>Frames Handling</li>
+                        <li>Window Handling</li>
+                        <li>Mouse Actions</li>
+                        <li>Keyboard Actions</li>
+                        <li>Implicit Wait</li>
+                        <li>Explicit Wait</li>
+                        <li>Fluent Wait</li>
+                        <li>JavaScriptExecutor</li>
+                        <li>Screenshot Handling</li>
+                    </ul>
+
+                </div>
+
+            </details>
+
+
+            <details class="module">
+
+                <summary>Module 4: TestNG Framework</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Introduction to TestNG</li>
+                        <li>TestNG Installation</li>
+                        <li>TestNG Annotations</li>
+                        <li>TestNG Execution Flow</li>
+                        <li>Assertions</li>
+                        <li>Priority</li>
+                        <li>Grouping</li>
+                        <li>DataProvider</li>
+                        <li>Parameterization</li>
+                        <li>testng.xml</li>
+                        <li>Parallel Execution</li>
+                        <li>TestNG Reports</li>
+                    </ul>
+
+                </div>
+
+            </details>
+
+           <details class="module">
+
+                <summary>Module 5: Cucumber Framework</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Introduction to Cucumber Frameworkn</li>
+                        <li>Cucumber Architecture and Workflow</li>
+                        <li>Feature, Step definition and Test runner</li>
+                        <li>Scenario and Scenario Outline</li>
+                        <li>Background</li>
+                        <li>Hooks, DataTables and Tags</li>
+                        <li>Integrating Selenium WebDriver with Cucumber</li>
+                        <li>Page Object Model (POM) with Cucumber</li>
+                        <li>Parallel Executionk</li> 
+
+                </div>
+
+            </details>
+
+            <details class="module">
+
+                <summary>Module 6: Maven, Git and Jenkins</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Maven Introduction</li>
+                        <li>pom.xml</li>
+                        <li>Maven Dependencies</li>
+                        <li>Git Introduction</li>
+                        <li>Git Commands</li>
+                        <li>GitHub</li>
+                        <li>Jenkins Introduction</li>
+                        <li>Running Selenium Tests Using Jenkins</li>
+                    </ul>
+
+                </div>
+
+            </details>
+
+
+            <details class="module">
+
+                <summary>Module 7: Real-Time Project</summary>
+
+                <div class="module-content">
+
+                    <ul>
+                        <li>Real-Time Project</li>
+                        <li>Interview Preparatio</li>
+                        <li>Resume Preparation</li>
+                        <li>Mock Interview</li> 
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- 2. JAVA INTERVIEW QUESTIONS -->
+
+        <section class="content-section" id="java-interview">
+
+            <h2>☕ Java Interview Questions</h2>
+
+            <p class="section-description">
+                Important Core Java interview questions with answers.
+            </p>
+
+
+            <details class="question">
+                <summary>1. What is Java?</summary>
+                <div class="answer">
+                    Java is a high-level, object-oriented programming
+                    language used to develop applications.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>2. What are the features of Java?</summary>
+                <div class="answer">
+                    Java features include platform independence,
+                    object-oriented programming, security,
+                    robustness, portability and multithreading.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>3. What is JVM?</summary>
+                <div class="answer">
+                    JVM stands for Java Virtual Machine.
+                    It executes Java bytecode.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>4. Difference between JDK, JRE and JVM?</summary>
+                <div class="answer">
+                    <b>JDK:</b> Java Development Kit used to develop Java applications.
+                    <br>
+                    <b>JRE:</b> Java Runtime Environment used to run Java applications.
+                    <br>
+                    <b>JVM:</b> Executes Java bytecode.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>5. What is a class?</summary>
+                <div class="answer">
+                    A class is a blueprint used to create objects.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>6. What is an object?</summary>
+                <div class="answer">
+                    An object is an instance of a class.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>7. What are the four pillars of OOP?</summary>
+                <div class="answer">
+                    1. Inheritance
+                    <br>
+                    2. Polymorphism
+                    <br>
+                    3. Abstraction
+                    <br>
+                    4. Encapsulation
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>8. What is inheritance?</summary>
+                <div class="answer">
+                    Inheritance allows one class to acquire the
+                    properties and methods of another class.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>9. What is polymorphism?</summary>
+                <div class="answer">
+                    Polymorphism means one name or interface can
+                    represent different behaviours.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>10. What is encapsulation?</summary>
+                <div class="answer">
+                    Encapsulation is wrapping data and methods
+                    together within a class and controlling access.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>11. Difference between overloading and overriding?</summary>
+                <div class="answer">
+                    <b>Overloading:</b> Same method name with different parameter lists.
+                    <br>
+                    <b>Overriding:</b> A subclass provides its own implementation
+                    of an inherited method.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>12. What is exception handling?</summary>
+                <div class="answer">
+                    Exception handling is used to handle runtime
+                    errors using try, catch, finally, throw and throws.
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- 3. SELENIUM INTERVIEW QUESTIONS -->
+
+        <section class="content-section" id="selenium-interview">
+
+            <h2>🧪 Selenium Interview Questions</h2>
+
+            <p class="section-description">
+                Frequently asked Selenium WebDriver interview questions.
+            </p>
+
+
+            <details class="question">
+                <summary>1. What is Selenium?</summary>
+                <div class="answer">
+                    Selenium is an open-source tool suite used
+                    for automating web browsers.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>2. What are the components of Selenium?</summary>
+                <div class="answer">
+                    Selenium WebDriver, Selenium IDE and Selenium Grid.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>3. What is WebDriver?</summary>
+                <div class="answer">
+                    WebDriver is an API used to automate browser
+                    interactions.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>4. What are locators in Selenium?</summary>
+                <div class="answer">
+                    Locators identify web elements.
+                    <br><br>
+                    ID, Name, Class Name, Tag Name, Link Text,
+                    Partial Link Text, CSS Selector and XPath.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>5. Difference between findElement() and findElements()?</summary>
+                <div class="answer">
+                    findElement() returns the first matching element
+                    and throws an exception if none is found.
+                    <br><br>
+                    findElements() returns a list of matching elements.
+                    If none are found, it returns an empty list.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>6. What are the types of waits in Selenium?</summary>
+                <div class="answer">
+                    Implicit Wait, Explicit Wait and Fluent Wait.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>7. What is XPath?</summary>
+                <div class="answer">
+                    XPath is a language used to locate elements
+                    in an HTML or XML document.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>8. How do you handle dropdowns?</summary>
+                <div class="answer">
+                    We can use the Select class for standard HTML
+                    select elements.
+                    <br><br>
+                    Methods include selectByVisibleText(),
+                    selectByValue() and selectByIndex().
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>9. How do you handle alerts?</summary>
+                <div class="answer">
+                    Using driver.switchTo().alert().
+                    <br><br>
+                    Methods: accept(), dismiss(), getText() and sendKeys().
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>10. How do you handle frames?</summary>
+                <div class="answer">
+                    Use driver.switchTo().frame() to switch into
+                    a frame and defaultContent() to return to the main page.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>11. What is Actions class?</summary>
+                <div class="answer">
+                    Actions class is used for mouse and keyboard
+                    interactions such as hover, double click,
+                    right click and drag and drop.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>12. What is Page Object Model?</summary>
+                <div class="answer">
+                    POM is a design pattern in which each application
+                    page is represented by a separate class containing
+                    locators and reusable methods.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>13. What is StaleElementReferenceException?</summary>
+                <div class="answer">
+                    It occurs when a previously located element
+                    is no longer attached to the current DOM.
+                </div>
+            </details>
+
+
+            <details class="question">
+                <summary>14. How do you take screenshots?</summary>
+                <div class="answer">
+                    Using the TakesScreenshot interface and
+                    getScreenshotAs() method.
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- 4. JAVA PROGRAMS -->
+
+        <section class="content-section" id="java-programs">
+
+            <h2>💻 Java Programs</h2>
+
+            <p class="section-description">
+                Practice Java programs with source code and expected output.
+            </p>
+
+
+            <!-- Program 1 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>1. Hello World Program</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program1', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program1">public class HelloWorld {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello World");
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Hello World
+                </div>
+
+            </div>
+
+
+            <!-- Program 2 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>2. Even or Odd Number</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program2', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program2">public class EvenOdd {
+
+    public static void main(String[] args) {
+
+        int number = 10;
+
+        if (number % 2 == 0) {
+
+            System.out.println("Even Number");
+
+        } else {
+
+            System.out.println("Odd Number");
+
+        }
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Even Number
+                </div>
+
+            </div>
+
+
+            <!-- Program 3 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>3. Reverse a String</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program3', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program3">public class ReverseString {
+
+    public static void main(String[] args) {
+
+        String text = "SVLT";
+
+        String reversed = "";
+
+        for (int i = text.length() - 1; i >= 0; i--) {
+
+            reversed = reversed + text.charAt(i);
+
+        }
+
+        System.out.println("Reversed String: " + reversed);
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Reversed String: TLVS
+                </div>
+
+            </div>
+
+
+            <!-- Program 4 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>4. Palindrome String</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program4', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program4">public class Palindrome {
+
+    public static void main(String[] args) {
+
+        String text = "madam";
+
+        String reversed = "";
+
+        for (int i = text.length() - 1; i >= 0; i--) {
+
+            reversed += text.charAt(i);
+
+        }
+
+        if (text.equals(reversed)) {
+
+            System.out.println("Palindrome");
+
+        } else {
+
+            System.out.println("Not Palindrome");
+
+        }
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Palindrome
+                </div>
+
+            </div>
+
+
+            <!-- Program 5 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>5. Largest of Three Numbers</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program5', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program5">public class LargestNumber {
+
+    public static void main(String[] args) {
+
+        int a = 25;
+        int b = 50;
+        int c = 15;
+
+        if (a >= b && a >= c) {
+
+            System.out.println("Largest: " + a);
+
+        } else if (b >= a && b >= c) {
+
+            System.out.println("Largest: " + b);
+
+        } else {
+
+            System.out.println("Largest: " + c);
+
+        }
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Largest: 50
+                </div>
+
+            </div>
+
+
+            <!-- Program 6 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>6. Factorial of a Number</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program6', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program6">public class Factorial {
+
+    public static void main(String[] args) {
+
+        int number = 5;
+
+        long factorial = 1;
+
+        for (int i = 1; i <= number; i++) {
+
+            factorial = factorial * i;
+
+        }
+
+        System.out.println("Factorial: " + factorial);
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Factorial: 120
+                </div>
+
+            </div>
+
+
+            <!-- Program 7 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>7. Prime Number</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program7', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program7">public class PrimeNumber {
+
+    public static void main(String[] args) {
+
+        int number = 17;
+
+        boolean isPrime = number > 1;
+
+        for (int i = 2; i <= number / i && isPrime; i++) {
+
+            if (number % i == 0) {
+
+                isPrime = false;
+
+            }
+
+        }
+
+        if (isPrime) {
+
+            System.out.println("Prime Number");
+
+        } else {
+
+            System.out.println("Not Prime Number");
+
+        }
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    Prime Number
+                </div>
+
+            </div>
+
+
+            <!-- Program 8 -->
+
+            <div class="program">
+
+                <div class="program-header">
+
+                    <h3>8. Fibonacci Series</h3>
+
+                    <button class="copy-btn"
+                        onclick="copyCode('program8', this)">
+                        Copy Code
+                    </button>
+
+                </div>
+
+                <pre><code id="program8">public class Fibonacci {
+
+    public static void main(String[] args) {
+
+        int first = 0;
+
+        int second = 1;
+
+        int count = 10;
+
+        for (int i = 1; i <= count; i++) {
+
+            System.out.print(first + " ");
+
+            int next = first + second;
+
+            first = second;
+
+            second = next;
+
+        }
+
+    }
+
+}</code></pre>
+
+                <div class="output">
+                    <strong>Expected Output:</strong>
+                    <br>
+                    0 1 1 2 3 5 8 13 21 34
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>SVLT Online Training</h2>
+
+        <p>Learn • Practice • Lead</p>
+
+        <p>WhatsApp: 9902892301</p>
+
+        <p>Email: svlt1466@gmail.com</p>
+
+        <p>© 2026 SVLT. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function copyCode(elementId, button) {
+
+            const code = document.getElementById(elementId).innerText;
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                navigator.clipboard.writeText(code)
+                    .then(function () {
+                        showCopied(button);
+                    })
+                    .catch(function () {
+                        fallbackCopy(code, button);
+                    });
+
+            } else {
+
+                fallbackCopy(code, button);
+
+            }
+
+        }
+
+
+        function fallbackCopy(text, button) {
+
+            const textArea = document.createElement("textarea");
+
+            textArea.value = text;
+
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+
+            textArea.select();
+
+            try {
+
+                document.execCommand("copy");
+
+                showCopied(button);
+
+            } catch (error) {
+
+                button.textContent = "Copy Failed";
+
+            }
+
+            document.body.removeChild(textArea);
+
+        }
+
+
+        function showCopied(button) {
+
+            const originalText = button.textContent;
+
+            button.textContent = "Copied!";
+
+            setTimeout(function () {
+
+                button.textContent = originalText;
+
+            }, 1500);
+
+        }
+
+    </script>
+
+</body>
+</html>
