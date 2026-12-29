@@ -24,6 +24,8 @@
                 <li><button data-testid="bookingpage" onclick="showSection('booking', this)">Booking</button></li>
                 <li><button onclick="showSection('manageEvent', this)">Manage Event</button></li>
                 <li><button onclick="showSection('manageBooking', this)">Manage Booking</button></li>
+                <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+            </li>
             </ul>
         </nav>
     </header>
@@ -97,7 +99,8 @@
             <form id="eventForm">
 
                 <div class="form-group">
-                    <label for="eventName">Event Name *</label>
+                    <label for="eventName">Event Name<span class="required">*</span>
+                    </label>
                     <input
                         type="text"
                         id="eventName"
@@ -106,7 +109,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="eventDescription">Event Description *</label>
+                    <label for="eventDescription">Event Description<span class="required">*</span></label>
                     <textarea
                         id="eventDescription"
                         placeholder="Enter event description"
@@ -114,7 +117,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="eventDateTime">Event Date & Time *</label>
+                    <label for="eventDateTime">Event Date & Time<span class="required">*</span>
+                    </label>
                     <input
                         id="eventDateTime"
                         name="eventDateTime"
@@ -125,7 +129,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="city">City *</label>
+                    <label for="city">City<span class="required">*</span>
+                    </label>
                     <input
                         type="text"
                         id="city"
@@ -134,7 +139,8 @@
                 </div>
 
                <div class="form-group">
-                  <label for="category">Event Category *</label>
+                  <label for="category">Event Category<span class="required">*</span>
+                </label>
 
                     <select id="category" required>
                         <option value="Workshop">Workshop</option>
@@ -147,7 +153,8 @@
                 <div class="form-row">
 
                     <div class="form-group">
-                        <label for="price">Price *</label>
+                        <label for="price">Price<span class="required">*</span>
+                        </label>
                         <input
                             type="number"
                             id="price"
@@ -158,7 +165,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="seats">Seats *</label>
+                        <label for="seats">Seats<span class="required">*</span>
+                        </label>
                         <input
                             type="number"
                             id="seats"
@@ -170,16 +178,12 @@
 
                 </div>
 
-                <button type="submit" class="submit-btn">
-                    Create Event
-                </button>
+                <button type="submit" id="createEventBtn" class="submit-btn">Create Event</button>
 
                 <button
                     type="button"
                     class="back-btn"
-                    onclick="closeNewEventPage()">
-                    Cancel
-                </button>
+                    onclick="closeNewEventPage()">Cancel</button>
 
                 <div
                     id="successMessage"
@@ -210,34 +214,36 @@
             <form id="seatBookingForm">
 
                 <div class="form-group">
-                    <label for="customerName">Full Name *</label>
+                    <label for="customerName">Full Name<span class="required">*</span>
+                    </label>
                     <input type="text" id="customerName"
                         placeholder="Enter your full name" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="customerPhone">Phone Number *</label>
+                    <label for="customerPhone">Phone Number<span class="required">*</span>
+                    </label>
                     <input type="tel" id="customerPhone"
                         placeholder="Enter 10 digit phone number"
                         pattern="[0-9]{10}" maxlength="10" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="customerEmail">Email ID *</label>
+                    <label for="customerEmail">Email ID<span class="required">*</span>
+                    </label>
                     <input type="email" id="customerEmail"
                         placeholder="Enter your email address" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="numberOfSeats">Number of Seats *</label>
+                    <label for="numberOfSeats">Number of Seats<span class="required">*</span>
+                    </label>
                     <input type="number" id="numberOfSeats"
                         placeholder="Enter number of seats"
                         min="1" step="1" required>
                 </div>
 
-                <button type="submit" class="submit-btn">
-                    Confirm Booking
-                </button>
+                <button type="submit" id="confirmBookingBtn" class="submit-btn">Confirm Booking</button>
 
             </form>
 
@@ -245,15 +251,11 @@
 
             <div id="viewBookingContainer" style="display: none;">
                 <button type="button" class="submit-btn"
-                    onclick="viewMyBooking()">
-                    View Booking
-                </button>
+                    onclick="viewMyBooking()">View Booking</button>
             </div>
 
             <button type="button" class="back-btn"
-                onclick="showSection('home')">
-                Back to Home
-            </button>
+                onclick="showSection('home')">Back to Home</button>
 
         </div>
     </section>
@@ -287,9 +289,7 @@
             <button
                 type="button"
                 class="add-event-btn"
-                onclick="openNewEventPage()">
-                + Add New Event
-            </button>
+                onclick="openNewEventPage()">+ Add New Event</button>
 
         </div>
 
@@ -360,16 +360,12 @@
             <button
                 type="button"
                 class="manage-save-btn"
-                onclick="saveEventChanges()">
-                Save Changes
-            </button>
+                onclick="saveEventChanges()">Save Changes</button>
 
             <button
                 type="button"
                 class="manage-cancel-btn"
-                onclick="closeEditEventModal()">
-                Cancel
-            </button>
+                onclick="closeEditEventModal()">Cancel</button>
 
         </div>
 
@@ -409,9 +405,7 @@
                 autocomplete="off">
 
             <button type="button" class="submit-btn"
-                onclick="validateBookingReference()">
-                Validate Reference
-            </button>
+                onclick="validateBookingReference()">Validate Reference</button>
 
             <div id="validationMessage"
                 role="status" aria-live="polite"></div>
@@ -437,9 +431,7 @@
 
                 <tbody id="bookingTableBody">
                     <tr>
-                        <td colspan="8" class="empty-table">
-                            No bookings available yet.
-                        </td>
+                        <td colspan="8" class="empty-table">No bookings available yet.</td>
                     </tr>
                 </tbody>
 

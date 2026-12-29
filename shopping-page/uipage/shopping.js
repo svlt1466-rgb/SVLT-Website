@@ -282,37 +282,25 @@ function renderProducts() {
 
             <div class="product-info">
 
-                <span class="product-category">
-                    ${product.category}
-                </span>
+                <span class="product-category">${product.category}</span>
 
-                <h3 data-view="${product.id}">
-                    ${product.name}
-                </h3>
+                <h3 data-view="${product.id}">${product.name}</h3>
 
-                <div class="rating">
-                    ★ ${product.rating}
-                    <span>(${product.reviews} reviews)</span>
+                <div class="rating">★ ${product.rating}<span>(${product.reviews} reviews)</span>
                 </div>
 
                 <div class="price-row">
 
-                    <span class="price">
-                        ${money(product.price)}
-                    </span>
+                    <span class="price">${money(product.price)}</span>
 
-                    <span class="old-price">
-                        ${money(product.oldPrice)}
-                    </span>
+                    <span class="old-price">${money(product.oldPrice)}</span>
 
                 </div>
 
                 <button
                     class="add-btn"
                     data-add="${product.id}"
-                >
-                    ＋ Add to cart
-                </button>
+                >Add to cart</button>
 
             </div>
 

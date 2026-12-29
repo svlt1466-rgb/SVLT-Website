@@ -1,0 +1,340 @@
+
+/* =====================================
+   SVLT STUDENT MANAGEMENT API LAB
+   ===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fb;
+    color: #263445;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(135deg, #123c69, #1769aa);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #e1edfa;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* CARDS */
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e7edf5;
+}
+
+.card h2 {
+    color: #174c7e;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+/* BUTTONS */
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #1769aa;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #104d80;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #64748b;
+}
+
+button.secondary:hover {
+    background: #475569;
+}
+
+/* FORM ACTIONS */
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* HIDE ELEMENTS */
+
+.hidden,
+button.hidden {
+    display: none !important;
+}
+
+/* FEEDBACK */
+
+.feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.feedback.success {
+    display: block;
+    background: #e7f7ed;
+    color: #176b38;
+    border: 1px solid #b8e5c7;
+}
+
+.feedback.error {
+    display: block;
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f2c2c2;
+}
+
+/* API RESPONSE */
+
+#apiResponse {
+    background: #101827;
+    color: #e5edf7;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+#apiResponse h3 {
+    color: #7dd3fc;
+    margin-bottom: 12px;
+}
+
+#apiResponseContent {
+    color: #c5e1ff;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* SEARCH */
+
+.search-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-group input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    min-width: 750px;
+}
+
+thead {
+    background: #174c7e;
+    color: white;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f5f9ff;
+}
+
+td button {
+    margin: 3px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+td button[data-action="delete"] {
+    background: #dc3545;
+}
+
+td button[data-action="delete"]:hover {
+    background: #b02a37;
+}
+
+/* ENDPOINT CODE */
+
+code {
+    background: #edf3fa;
+    color: #174c7e;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+/* PRACTICE LIST */
+
+.card ul {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.card li {
+    margin-bottom: 7px;
+}
+
+/* INFORMATION CARD */
+
+.info-card {
+    background: #edf6ff;
+    border-left: 5px solid #1769aa;
+}
+
+.info-card p {
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .search-group {
+        flex-direction: column;
+    }
+
+    .search-group input {
+        width: 100%;
+    }
+
+    .search-group button {
+        width: 100%;
+    }
+
+    .section-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .section-header button {
+        width: 100%;
+    }
+
+    .form-actions button {
+        flex: 1;
+    }
+}

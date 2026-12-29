@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT Event App Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #f7f9fc);
+            color: #172033;
+        }
+
+        .login-card {
+            width: 90%;
+            max-width: 410px;
+            padding: 32px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 14px 40px rgba(25,55,95,0.10);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .brand h1 {
+            color: #1769c2;
+            margin-bottom: 8px;
+        }
+
+        .brand p {
+            color: #64748b;
+        }
+
+        .credentials {
+            background: #f1f6fd;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .credentials h3 {
+            margin-top: 0;
+        }
+
+        .credential-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #1769c2;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1057a5;
+        }
+
+        #errorMessage {
+            color: red;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .note {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+
+    <script src="eventlogin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="brand">
+            <h1>SVLT</h1>
+            <p>Event App Login</p>
+        </div>
+
+        <!-- Display Login Credentials -->
+        <div class="credentials">
+
+            <h3>Demo Login Credentials</h3>
+
+            <div class="credential-row">
+                <span>Username:</span>
+                <strong>svltstudent</strong>
+            </div>
+
+            <div class="credential-row">
+                <span>Password:</span>
+                <strong>svlt@123</strong>
+            </div>
+
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p id="errorMessage" role="alert"></p>
+
+        </form>
+
+        <p class="note">
+            SVLT Event Management Practice Application
+        </p>
+
+    </div>
+
+</body>
+</html>

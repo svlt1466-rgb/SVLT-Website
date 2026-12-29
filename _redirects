@@ -1,0 +1,9 @@
+/                              /html/mainpage.html                         200
+/locator                       /html/locator.html                          200
+/loginpage                     /html/loginpage.html                        200
+/event                         /event-page/uipage/event.html                200
+/shopping                      /shopping-page/uipage/shoppinglogin.html     200
+/course/selenium-java           /course/html/selenium-java.html              200
+/course/playwright-syllabus     /course/html/playwright-syllabus.html        200
+/course/manual-testing          /course/html/manual-testing.html             200
+/api                            /api/api.html                               200
