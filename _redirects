@@ -2,11 +2,14 @@
 # =================================
 # SVLT BACKEND API - RENDER PROXY
 # =================================
-/api/*  https://svlt-restapi-backend.onrender.com/api/:splat  200!
+
+/api/students       https://svlt-restapi-backend.onrender.com/api/students       200!
+/api/students/*     https://svlt-restapi-backend.onrender.com/api/students/:splat 200!
 
 # =================================
 # SVLT FRONTEND ROUTES
 # =================================
+
 /                              /html/mainpage.html                         200
 /locator                       /html/locator.html                          200
 /loginpage                     /html/loginpage.html                        200

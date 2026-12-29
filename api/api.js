@@ -1,10 +1,11 @@
 
 // ============================================
 // SVLT REST API PRACTICE LAB
-// Real Backend: Node.js + Express + MySQL
+// Real Backend: Node.js + Express + TiDB
 // ============================================
 
-const API_BASE = "/api/students";
+// Working SVLT API domain
+const API_BASE = "https://svltonline.in/api/students";
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,13 +18,27 @@ async function apiFetch(path, options = {}) {
     return response;
 }
 
+// Safely read JSON or text responses
+async function readResponse(response) {
+    const text = await response.text();
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        return {
+            success: false,
+            message: text || "Empty server response"
+        };
+    }
+}
+
 // ============================================
 // 2. DISPLAY RESPONSE
 // ============================================
 
 async function showOperationResponse(operation, response, elapsed) {
 
-    const body = await response.json();
+    const body = await readResponse(response);
 
     $(`${operation}Response`).textContent =
         JSON.stringify(body, null, 2);
@@ -60,9 +75,12 @@ function addHistory(method, endpoint, status, elapsed) {
     const row = document.createElement("tr");
 
     [method, endpoint, status, elapsed].forEach(value => {
+
         const cell = document.createElement("td");
         cell.textContent = value;
+
         row.appendChild(cell);
+
     });
 
     historyRows.prepend(row);
@@ -92,8 +110,11 @@ async function executeOperation(operation, path, options = {}) {
 
     } catch (error) {
 
-        $(`${operation}Response`).textContent = error.message;
-        $(`${operation}Meta`).textContent = "Request failed";
+        $(`${operation}Response`).textContent =
+            `Request failed: ${error.message}`;
+
+        $(`${operation}Meta`).textContent =
+            "Network or CORS error";
 
         console.error(error);
 
@@ -124,6 +145,7 @@ document.querySelectorAll(".tab").forEach(button => {
         if (target) {
             target.classList.add("active");
         }
+
     });
 
 });
@@ -177,6 +199,13 @@ function updatePostPreview() {
 
 $("postButton")?.addEventListener("click", async () => {
 
+    const student = getPostStudent();
+
+    if (!student.name || !student.email) {
+        alert("Name and Email are required.");
+        return;
+    }
+
     await executeOperation("post", API_BASE, {
 
         method: "POST",
@@ -185,7 +214,7 @@ $("postButton")?.addEventListener("click", async () => {
             "Content-Type": "application/json"
         },
 
-        body: JSON.stringify(getPostStudent())
+        body: JSON.stringify(student)
 
     });
 
@@ -220,7 +249,7 @@ function updatePutPreview() {
 
 });
 
-// Load student details
+// Load existing student
 
 $("loadPutButton")?.addEventListener("click", async () => {
 
@@ -237,15 +266,21 @@ $("loadPutButton")?.addEventListener("click", async () => {
             `${API_BASE}/${encodeURIComponent(id)}`
         );
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         if (!response.ok) {
+
             $("putResponse").textContent =
                 JSON.stringify(result, null, 2);
+
             return;
         }
 
         const student = result.data;
+
+        if (!student) {
+            throw new Error("Student data not found in response.");
+        }
 
         $("putName").value = student.name || "";
         $("putEmail").value = student.email || "";
@@ -259,7 +294,8 @@ $("loadPutButton")?.addEventListener("click", async () => {
 
     } catch (error) {
 
-        $("putResponse").textContent = error.message;
+        $("putResponse").textContent =
+            `Request failed: ${error.message}`;
 
     }
 
@@ -276,6 +312,13 @@ $("putButton")?.addEventListener("click", async () => {
         return;
     }
 
+    const student = getPutStudent();
+
+    if (!student.name || !student.email) {
+        alert("Name and Email are required.");
+        return;
+    }
+
     await executeOperation(
         "put",
         `${API_BASE}/${encodeURIComponent(id)}`,
@@ -286,7 +329,7 @@ $("putButton")?.addEventListener("click", async () => {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify(getPutStudent())
+            body: JSON.stringify(student)
         }
     );
 
@@ -333,14 +376,16 @@ async function refreshStudentTable() {
 
         const response = await apiFetch(API_BASE);
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         rows.innerHTML = "";
 
         if (!response.ok || !Array.isArray(result.data)) {
 
             rows.innerHTML =
-                `<tr><td colspan="5">Unable to load students.</td></tr>`;
+                `<tr><td colspan="5">Unable to load students: ${
+                    result.message || response.status
+                }</td></tr>`;
 
             return;
         }
@@ -382,7 +427,9 @@ async function refreshStudentTable() {
         console.error("Student loading error:", error);
 
         rows.innerHTML =
-            `<tr><td colspan="5">Backend connection failed.</td></tr>`;
+            `<tr><td colspan="5">Backend connection failed: ${
+                error.message
+            }</td></tr>`;
 
     }
 
@@ -413,3 +460,6 @@ $("clearHistory")?.addEventListener("click", () => {
 updatePostPreview();
 updatePutPreview();
 refreshStudentTable();
+
+console.log("SVLT REST API Practice Lab initialized.");
+console.log("API Base URL:", API_BASE);
