@@ -1,5 +1,12 @@
 
-# SVLT Frontend Routes
+# =================================
+# SVLT BACKEND API - RENDER PROXY
+# =================================
+/api/*  https://svlt-restapi-backend.onrender.com/api/:splat  200!
+
+# =================================
+# SVLT FRONTEND ROUTES
+# =================================
 /                              /html/mainpage.html                         200
 /locator                       /html/locator.html                          200
 /loginpage                     /html/loginpage.html                        200
@@ -8,6 +15,3 @@
 /course/selenium-java          /course/html/selenium-java.html              200
 /course/playwright-syllabus    /course/html/playwright-syllabus.html        200
 /course/manual-testing         /course/html/manual-testing.html             200
-
-# SVLT Backend API - Render
-/api/* https://svlt-restapi-backend.onrender.com/api/:splat 200
