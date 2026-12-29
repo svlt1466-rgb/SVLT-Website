@@ -1,357 +1,696 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SVLT REST API Practice Lab</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f6fb;
-      color: #1e293b;
-    }
-    header {
-      background: #102b50;
-      color: white;
-      padding: 25px 5%;
-    }
-    header h1 { margin: 0 0 8px; }
-    header p { margin: 0; color: #dbeafe; }
-    main { max-width: 1100px; margin: 25px auto; padding: 0 16px; }
-    .panel {
-      background: white;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px #0f172a12;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .tab {
-      border: 0;
-      padding: 12px 22px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .tab.active { background: #1d4ed8; color: white; }
-    .operation { display: none; }
-    .operation.active { display: block; }
-    .method {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 5px;
-      color: white;
-      font-weight: bold;
-      font-size: 13px;
-    }
-    .get { background: #15803d; }
-    .post { background: #2563eb; }
-    .put { background: #d97706; }
-    .delete { background: #dc2626; }
-    .endpoint {
-      background: #0f172a;
-      color: #a7f3d0;
-      padding: 12px;
-      border-radius: 7px;
-      overflow-wrap: anywhere;
-      margin: 12px 0;
-      font-family: monospace;
-    }
-    .info {
-      background: #eff6ff;
-      border-left: 4px solid #2563eb;
-      padding: 12px;
-      margin: 14px 0;
-      border-radius: 5px;
-      line-height: 1.5;
-    }
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 13px 0 6px;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font: inherit;
-    }
-    textarea {
-      min-height: 150px;
-      font-family: monospace;
-      resize: vertical;
-    }
-    button.execute, button.secondary {
-      border: 0;
-      border-radius: 7px;
-      padding: 12px 20px;
-      cursor: pointer;
-      font-weight: bold;
-      margin-top: 15px;
-    }
-    button.execute { background: #1d4ed8; color: white; }
-    button.secondary { background: #e2e8f0; color: #1e293b; }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .response {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 16px;
-      border-radius: 8px;
-      margin-top: 15px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      min-height: 65px;
-      font-family: Consolas, monospace;
-    }
-    .response-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      font-weight: bold;
-    }
-    .status { color: #15803d; }
-    .error { color: #dc2626; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-    }
-    th, td {
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-      padding: 10px;
-    }
-    th { background: #f1f5f9; }
-    .table-wrap { overflow-x: auto; }
-    .small { color: #64748b; font-size: 13px; }
-    footer {
-      text-align: center;
-      padding: 22px;
-      color: #64748b;
-    }
-    @media (max-width: 600px) {
-      .panel { padding: 15px; }
-      .tab { flex: 1; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SVLT REST API Practice Lab</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 16px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px #0f172a12;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            border: 0;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .tab.active {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .operation {
+            display: none;
+        }
+
+        .operation.active {
+            display: block;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .get {
+            background: #15803d;
+        }
+
+        .post {
+            background: #2563eb;
+        }
+
+        .put {
+            background: #d97706;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .endpoint {
+            background: #0f172a;
+            color: #a7f3d0;
+            padding: 12px;
+            border-radius: 7px;
+            overflow-wrap: anywhere;
+            margin: 12px 0;
+            font-family: monospace;
+        }
+
+        .info {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 12px;
+            margin: 14px 0;
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 13px 0 6px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 150px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        button.execute,
+        button.secondary {
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        button.execute {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        button.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .response {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 65px;
+            font-family: Consolas, monospace;
+        }
+
+        .response-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            padding: 10px;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .small {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .panel {
+                padding: 15px;
+            }
+
+            .tab {
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<header>
-  <h1>SVLT REST API Practice Lab</h1>
-  <p>Learn GET, POST, PUT and DELETE operations with practical examples.</p>
-</header>
 
-<main>
-  <section class="panel">
-    <h2>Student Management API</h2>
-    <p>Practise REST API operations using the student records in this lab.</p>
-    <div class="info">
-      <strong>Base URL:</strong> <code>/api/students</code><br>
-      <strong>Data storage:</strong> Browser localStorage mock API<br>
-      <strong>Note:</strong> This is a learning simulation, not a production backend.
-    </div>
+    <!-- HEADER -->
 
-    <div class="tabs">
-      <button class="tab active" data-tab="getPanel">GET</button>
-      <button class="tab" data-tab="postPanel">POST</button>
-      <button class="tab" data-tab="putPanel">PUT</button>
-      <button class="tab" data-tab="deletePanel">DELETE</button>
-    </div>
+    <header>
+        <h1>SVLT REST API Practice Lab</h1>
+        <p>Learn GET, POST, PUT and DELETE operations with practical examples.</p>
+    </header>
 
-    <!-- GET -->
-    <section class="operation active" id="getPanel">
-      <h2><span class="method get">GET</span> Retrieve Student Details</h2>
-      <p>GET is used to retrieve all student records or one student by ID.</p>
+    <main>
 
-      <div class="endpoint">GET /api/students</div>
-      <div class="endpoint">GET /api/students/{id}</div>
+        <!-- STUDENT MANAGEMENT API -->
 
-      <div class="info">
-        <strong>Required details:</strong><br>
-        To get all students, leave the Student ID empty.<br>
-        To get one student, enter an ID such as STU-0001.<br>
-        <strong>Request body:</strong> Not required.<br>
-        <strong>Expected status:</strong> 200 OK or 404 Not Found.
-      </div>
+        <section class="panel">
 
-      <label for="getStudentId">Student ID (optional)</label>
-      <input id="getStudentId" placeholder="Example: STU-0001">
+            <h2>Student Management API</h2>
 
-      <button class="execute" id="getButton">Execute GET</button>
+            <p>Practise REST API operations using real student records stored in MySQL.</p>
 
-      <h3>Response</h3>
-      <div class="response" id="getResponse">Your API response will appear here.</div>
-      <div class="response-meta" id="getMeta"></div>
-    </section>
+            <div class="info">
+                <strong>Base URL:</strong>
+                <code>http://localhost:5000/api/students</code>
+                <br>
 
-    <!-- POST -->
-    <section class="operation" id="postPanel">
-      <h2><span class="method post">POST</span> Create New Student</h2>
-      <p>POST is used to create a new student record.</p>
+                <strong>Data storage:</strong> MySQL Database
+                <br>
 
-      <div class="endpoint">POST /api/students</div>
+                <strong>Backend:</strong> Node.js + Express
+                <br>
 
-      <div class="info">
-        <strong>Required details:</strong> Name, email, phone, city and country.<br>
-        <strong>Request body:</strong> Required JSON.<br>
-        <strong>ID:</strong> Generated automatically.<br>
-        <strong>Expected status:</strong> 201 Created, 400 Bad Request or 409 Conflict.
-      </div>
+                <strong>Request format:</strong> JSON
+            </div>
 
-      <label for="postName">Student Name</label>
-      <input id="postName" placeholder="Enter student name">
+            <!-- TABS -->
 
-      <label for="postEmail">Email</label>
-      <input id="postEmail" type="email" placeholder="Enter email">
+            <div class="tabs">
 
-      <label for="postPhone">Phone</label>
-      <input id="postPhone" placeholder="Enter phone number">
+                <button class="tab active" data-tab="getPanel">
+                    GET
+                </button>
 
-      <label for="postCity">City</label>
-      <input id="postCity" placeholder="Enter city">
+                <button class="tab" data-tab="postPanel">
+                    POST
+                </button>
 
-      <label for="postCountry">Country</label>
-      <input id="postCountry" placeholder="Enter country">
+                <button class="tab" data-tab="putPanel">
+                    PUT
+                </button>
 
-      <h3>Request Body Preview</h3>
-      <div class="response" id="postRequestPreview">Fill in the student details to see the JSON request body.</div>
+                <button class="tab" data-tab="deletePanel">
+                    DELETE
+                </button>
 
-      <button class="execute" id="postButton">Execute POST</button>
+            </div>
 
-      <h3>Response</h3>
-      <div class="response" id="postResponse">Your API response will appear here.</div>
-      <div class="response-meta" id="postMeta"></div>
-    </section>
+            <!-- ================================= -->
+            <!-- GET -->
+            <!-- ================================= -->
 
-    <!-- PUT -->
-    <section class="operation" id="putPanel">
-      <h2><span class="method put">PUT</span> Update Student Details</h2>
-      <p>PUT is used to update an existing student record.</p>
+            <section class="operation active" id="getPanel">
 
-      <div class="endpoint">PUT /api/students/{id}</div>
+                <h2>
+                    <span class="method get">GET</span>
+                    Retrieve Student Details
+                </h2>
 
-      <div class="info">
-        <strong>Required details:</strong> Existing student ID and updated student details.<br>
-        <strong>Request body:</strong> Required JSON.<br>
-        <strong>Expected status:</strong> 200 OK, 400 Bad Request or 404 Not Found.
-      </div>
+                <p>GET is used to retrieve all student records or one student by ID.</p>
 
-      <label for="putStudentId">Student ID</label>
-      <input id="putStudentId" placeholder="Example: STU-0001">
+                <div class="endpoint">
+                    GET /api/students
+                </div>
 
-      <button class="secondary" id="loadPutButton">Load Existing Student</button>
+                <div class="endpoint">
+                    GET /api/students/{id}
+                </div>
 
-      <label for="putName">Student Name</label>
-      <input id="putName" placeholder="Enter updated name">
+                <div class="info">
+                    <strong>Required details:</strong>
+                    <br>
 
-      <label for="putEmail">Email</label>
-      <input id="putEmail" type="email" placeholder="Enter updated email">
+                    To get all students, leave Student ID empty.
+                    <br>
 
-      <label for="putPhone">Phone</label>
-      <input id="putPhone" placeholder="Enter updated phone">
+                    To get one student, enter an ID such as 1.
+                    <br>
 
-      <label for="putCity">City</label>
-      <input id="putCity" placeholder="Enter updated city">
+                    <strong>Request body:</strong> Not required.
+                    <br>
 
-      <label for="putCountry">Country</label>
-      <input id="putCountry" placeholder="Enter updated country">
+                    <strong>Expected status:</strong> 200 OK or 404 Not Found.
+                </div>
 
-      <h3>Request Body Preview</h3>
-      <div class="response" id="putRequestPreview">Fill in the updated details to see the JSON request body.</div>
+                <label for="getStudentId">
+                    Student ID (optional)
+                </label>
 
-      <button class="execute" id="putButton">Execute PUT</button>
+                <input
+                    id="getStudentId"
+                    placeholder="Example: 1"
+                >
 
-      <h3>Response</h3>
-      <div class="response" id="putResponse">Your API response will appear here.</div>
-      <div class="response-meta" id="putMeta"></div>
-    </section>
+                <button class="execute" id="getButton">
+                    Execute GET
+                </button>
 
-    <!-- DELETE -->
-    <section class="operation" id="deletePanel">
-      <h2><span class="method delete">DELETE</span> Delete Student</h2>
-      <p>DELETE is used to remove an existing student record.</p>
+                <h3>Response</h3>
 
-      <div class="endpoint">DELETE /api/students/{id}</div>
+                <div class="response" id="getResponse">
+                    Your API response will appear here.
+                </div>
 
-      <div class="info">
-        <strong>Required details:</strong> Student ID.<br>
-        <strong>Request body:</strong> Not required.<br>
-        <strong>Expected status:</strong> 200 OK or 404 Not Found.
-      </div>
+                <div class="response-meta" id="getMeta"></div>
 
-      <label for="deleteStudentId">Student ID</label>
-      <input id="deleteStudentId" placeholder="Example: STU-0001">
+            </section>
 
-      <button class="execute" id="deleteButton">Execute DELETE</button>
+            <!-- ================================= -->
+            <!-- POST -->
+            <!-- ================================= -->
 
-      <h3>Response</h3>
-      <div class="response" id="deleteResponse">Your API response will appear here.</div>
-      <div class="response-meta" id="deleteMeta"></div>
-    </section>
-  </section>
+            <section class="operation" id="postPanel">
 
-  <!-- STUDENT LIST -->
-  <section class="panel">
-    <h2>Current Student Records</h2>
-    <p class="small">Refresh the list after performing an operation.</p>
-    <button class="secondary" id="refreshStudents">Refresh Students</button>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>City</th>
-            <th>Country</th>
-          </tr>
-        </thead>
-        <tbody id="studentRows">
-          <tr><td colspan="6">Loading students...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+                <h2>
+                    <span class="method post">POST</span>
+                    Create New Student
+                </h2>
 
-  <!-- API HISTORY -->
-  <section class="panel">
-    <h2>API Request History</h2>
-    <p class="small">Review the operations executed during this browser session.</p>
-    <button class="secondary" id="clearHistory">Clear History</button>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>Endpoint</th>
-            <th>Status</th>
-            <th>Time (ms)</th>
-          </tr>
-        </thead>
-        <tbody id="historyRows">
-          <tr><td colspan="4">No requests executed yet.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</main>
+                <p>POST is used to create a new student record in MySQL.</p>
 
-<footer>SVLT Online Training | REST API Practice Lab</footer>
+                <div class="endpoint">
+                    POST /api/students
+                </div>
 
-<script src="api.js"></script>
+                <div class="info">
+                    <strong>Required details:</strong>
+                    Name and Email.
+                    <br>
+
+                    <strong>Request body:</strong> Required JSON.
+                    <br>
+
+                    <strong>ID:</strong> Generated automatically.
+                    <br>
+
+                    <strong>Expected status:</strong>
+                    201 Created, 400 Bad Request or 409 Conflict.
+                </div>
+
+                <label for="postName">
+                    Student Name
+                </label>
+
+                <input
+                    id="postName"
+                    placeholder="Enter student name"
+                >
+
+                <label for="postEmail">
+                    Email
+                </label>
+
+                <input
+                    id="postEmail"
+                    type="email"
+                    placeholder="Enter email"
+                >
+
+                <label for="postPhone">
+                    Phone
+                </label>
+
+                <input
+                    id="postPhone"
+                    placeholder="Enter phone number"
+                >
+
+                <label for="postCity">
+                    City
+                </label>
+
+                <input
+                    id="postCity"
+                    placeholder="Enter city"
+                >
+
+                <h3>Request Body Preview</h3>
+
+                <div class="response" id="postRequestPreview">
+                    Fill in the student details to see the JSON request body.
+                </div>
+
+                <button class="execute" id="postButton">
+                    Execute POST
+                </button>
+
+                <h3>Response</h3>
+
+                <div class="response" id="postResponse">
+                    Your API response will appear here.
+                </div>
+
+                <div class="response-meta" id="postMeta"></div>
+
+            </section>
+
+            <!-- ================================= -->
+            <!-- PUT -->
+            <!-- ================================= -->
+
+            <section class="operation" id="putPanel">
+
+                <h2>
+                    <span class="method put">PUT</span>
+                    Update Student Details
+                </h2>
+
+                <p>PUT is used to update an existing student record.</p>
+
+                <div class="endpoint">
+                    PUT /api/students/{id}
+                </div>
+
+                <div class="info">
+                    <strong>Required details:</strong>
+                    Existing student ID and updated student details.
+                    <br>
+
+                    <strong>Request body:</strong> Required JSON.
+                    <br>
+
+                    <strong>Expected status:</strong>
+                    200 OK, 400 Bad Request or 404 Not Found.
+                </div>
+
+                <label for="putStudentId">
+                    Student ID
+                </label>
+
+                <input
+                    id="putStudentId"
+                    placeholder="Example: 1"
+                >
+
+                <button class="secondary" id="loadPutButton">
+                    Load Existing Student
+                </button>
+
+                <label for="putName">
+                    Student Name
+                </label>
+
+                <input
+                    id="putName"
+                    placeholder="Enter updated name"
+                >
+
+                <label for="putEmail">
+                    Email
+                </label>
+
+                <input
+                    id="putEmail"
+                    type="email"
+                    placeholder="Enter updated email"
+                >
+
+                <label for="putPhone">
+                    Phone
+                </label>
+
+                <input
+                    id="putPhone"
+                    placeholder="Enter updated phone"
+                >
+
+                <label for="putCity">
+                    City
+                </label>
+
+                <input
+                    id="putCity"
+                    placeholder="Enter updated city"
+                >
+
+                <h3>Request Body Preview</h3>
+
+                <div class="response" id="putRequestPreview">
+                    Fill in the updated details to see the JSON request body.
+                </div>
+
+                <button class="execute" id="putButton">
+                    Execute PUT
+                </button>
+
+                <h3>Response</h3>
+
+                <div class="response" id="putResponse">
+                    Your API response will appear here.
+                </div>
+
+                <div class="response-meta" id="putMeta"></div>
+
+            </section>
+
+            <!-- ================================= -->
+            <!-- DELETE -->
+            <!-- ================================= -->
+
+            <section class="operation" id="deletePanel">
+
+                <h2>
+                    <span class="method delete">DELETE</span>
+                    Delete Student
+                </h2>
+
+                <p>DELETE is used to remove an existing student record.</p>
+
+                <div class="endpoint">
+                    DELETE /api/students/{id}
+                </div>
+
+                <div class="info">
+                    <strong>Required details:</strong> Student ID.
+                    <br>
+
+                    <strong>Request body:</strong> Not required.
+                    <br>
+
+                    <strong>Expected status:</strong> 200 OK or 404 Not Found.
+                </div>
+
+                <label for="deleteStudentId">
+                    Student ID
+                </label>
+
+                <input
+                    id="deleteStudentId"
+                    placeholder="Example: 1"
+                >
+
+                <button class="execute" id="deleteButton">
+                    Execute DELETE
+                </button>
+
+                <h3>Response</h3>
+
+                <div class="response" id="deleteResponse">
+                    Your API response will appear here.
+                </div>
+
+                <div class="response-meta" id="deleteMeta"></div>
+
+            </section>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- CURRENT STUDENT RECORDS -->
+        <!-- ================================= -->
+
+        <section class="panel">
+
+            <h2>Current Student Records</h2>
+
+            <p class="small">
+                These records are retrieved directly from your MySQL database.
+            </p>
+
+            <button class="secondary" id="refreshStudents">
+                Refresh Students
+            </button>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentRows">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading students...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- API REQUEST HISTORY -->
+        <!-- ================================= -->
+
+        <section class="panel">
+
+            <h2>API Request History</h2>
+
+            <p class="small">
+                Review the operations executed during this browser session.
+            </p>
+
+            <button class="secondary" id="clearHistory">
+                Clear History
+            </button>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Status</th>
+                            <th>Time (ms)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyRows">
+
+                        <tr>
+                            <td colspan="4">
+                                No requests executed yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        SVLT Online Training | REST API Practice Lab
+    </footer>
+
+    <!-- CONNECT JAVASCRIPT -->
+
+    <script src="./api.js"></script>
+
 </body>
 </html>
