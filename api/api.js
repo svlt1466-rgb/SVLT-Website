@@ -4,7 +4,7 @@
 // Real Backend: Node.js + Express + MySQL
 // ============================================
 
-const API_BASE = "https://svlt-restapi-backend.onrender.com/api/students";
+const API_BASE = "/api/students";
 
 const $ = (id) => document.getElementById(id);
 
